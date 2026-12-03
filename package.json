@@ -1,0 +1,13 @@
+{
+  "name": "kickly",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "pages": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.0",
+    "stripe": "23.1.0"
+  }
+}

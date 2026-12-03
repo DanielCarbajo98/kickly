@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://kickly.app';
 const TODAY = '2026-12-03';
-const START = '/empezar';
+const START = '/app';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
@@ -127,7 +127,7 @@ const PLATFORMS = [
 const PLANS = [
   { id: 'free', name: 'Gratis', m: 0, y: 0, cta: 'Crear cuenta gratis', items: ['1 anuncio completo', 'Fotos mejoradas', 'Título, descripción y precio', 'Solo necesitas registrarte'] },
   { id: 'pro', name: 'Pro', m: 9.99, y: 99.9, best: true, cta: 'Empezar con Pro', items: ['100 anuncios al mes', 'Las 6 plataformas', 'Fondo de estudio para tus fotos', 'Precio con la regla del 20 %', 'Historial de anuncios'] },
-  { id: 'reseller', name: 'Reseller', m: 24.99, y: 249.9, cta: 'Empezar con Reseller', items: ['Uso intensivo con límite justo', 'Todo lo de Pro', 'Varios artículos a la vez', 'Fondo eliminado con IA', 'Soporte prioritario'] }
+  { id: 'reseller', name: 'Reseller', m: 24.99, y: 249.9, cta: 'Empezar con Reseller', items: ['Uso intensivo con límite justo', 'Todo lo de Pro', 'Varios artículos a la vez', 'Soporte prioritario', 'Próximamente: fondo eliminado con IA'] }
 ];
 const eur = n => n.toFixed(2).replace('.', ',').replace(',00', '') + ' €';
 
@@ -380,11 +380,6 @@ function simple(path, title, desc, body, robots) {
 const pages = {
   'index.html': home(),
   'guias/regla-del-20.html': guide(),
-  'empezar.html': simple('/empezar', 'Empieza gratis · Kickly', 'Crea tu cuenta de Kickly y genera tu primer anuncio gratis.',
-    `<h1>Estamos abriendo Kickly.</h1>
-<p class="lead" style="margin-top:18px">La app está en sus últimos ajustes. Escríbenos a <strong>[TU EMAIL DE CONTACTO]</strong> y te damos acceso anticipado con tu primer anuncio gratis.</p>
-<p style="margin-top:14px">¿Eres miembro de Zero Club? Indícalo en tu mensaje: tu plan Pro es gratis de por vida.</p>
-<p style="margin-top:24px"><a class="btn" href="/">Volver al inicio</a></p>`, true),
   'aviso-legal.html': simple('/aviso-legal', 'Aviso legal · Kickly', 'Aviso legal de Kickly.',
     `<h1>Aviso legal</h1>
 <p style="margin-top:18px"><strong>Titular</strong>: Daniel Carbajo Fernández · NIF: [TU NIF] · Domicilio: [TU DIRECCIÓN FISCAL] · Contacto: [TU EMAIL].</p>
@@ -398,7 +393,7 @@ const pages = {
 <h2>Qué datos tratamos</h2><ul><li>Datos de cuenta: email y contraseña cifrada.</li><li>Datos de pago: los gestiona el proveedor de pagos; Kickly no guarda números de tarjeta.</li><li>Contenido que generas: fotos que envías para redactar el anuncio y textos generados.</li></ul>
 <h2>Para qué</h2><p>Prestar el servicio, gestionar tu suscripción y enviarte avisos de tu cuenta.</p>
 <h2>Fotos</h2><p>Las mejoras de luz, color y recorte se hacen en tu dispositivo. Solo se envían a nuestro proveedor de IA las imágenes necesarias para redactar el anuncio.</p>
-<h2>Proveedores</h2><p>[LISTA DE PROVEEDORES: alojamiento, base de datos, pagos, IA, email].</p>
+<h2>Proveedores</h2><ul><li>Vercel: alojamiento de la web.</li><li>Supabase: cuentas de usuario y base de datos.</li><li>Stripe: cobro de las suscripciones.</li><li>Anthropic: inteligencia artificial que redacta los anuncios.</li></ul>
 <h2>Tus derechos</h2><p>Puedes acceder, rectificar o borrar tus datos escribiendo a [TU EMAIL]. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>
 <p style="margin-top:24px"><em>Este texto es una base. Revísalo con un profesional antes de lanzar.</em></p>`, true),
   '404.html': simple('/404', 'Página no encontrada · Kickly', 'Esta página no existe.',
@@ -416,5 +411,5 @@ writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map(u => `  <url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${TODAY}</lastmod><priority>${u === '/' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
 </urlset>
 `);
-writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /empezar\n\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /app\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('Páginas generadas:', Object.keys(pages).length);

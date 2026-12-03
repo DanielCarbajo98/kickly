@@ -1,7 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": { "api/generate.js": { "maxDuration": 60 } },
   "redirects": [
+    { "source": "/empezar", "destination": "/app", "permanent": false },
     { "source": "/index", "destination": "/", "permanent": true },
     { "source": "/evento", "destination": "/", "permanent": true },
     { "source": "/deportes/:path*", "destination": "/", "permanent": true },

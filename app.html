@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kickly · Crea tu anuncio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FF5A36">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/k.css">
+<style>
+.appbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:600;border-radius:999px;padding:5px 11px;background:var(--soft);border:1px solid var(--line)}
+.badge.pro{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.left{font-size:14px;color:var(--mut)}
+.view{display:none}.view.on{display:block}
+.auth{max-width:460px;margin:clamp(40px,8vw,100px) auto;padding:0 18px}
+.auth form{display:grid;gap:12px;margin-top:26px}
+.field{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.field input,.field select,.field textarea{font:16px Geist,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink)}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;padding-block:28px 60px}
+@media(max-width:940px){.desk{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.panel>h2{font-size:18px;padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel>h2 small{font:400 14px Geist,sans-serif;color:var(--mut)}
+.pad{padding:20px}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:28px 16px;text-align:center;cursor:pointer;display:grid;gap:6px;justify-items:center;transition:border-color .2s}
+.drop:hover,.drop.on{border-color:var(--acc)}
+.stage{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--soft);display:none}
+.stage.on{display:block}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage .tag2{position:absolute;left:10px;top:10px;font-size:12px;font-weight:600;background:#111;color:#fff;border-radius:999px;padding:5px 10px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-top:12px}
+.thumbs button{flex:none;width:60px;aspect-ratio:3/4;border:2px solid transparent;border-radius:8px;padding:0;overflow:hidden;cursor:pointer;background:var(--soft)}
+.thumbs button.sel{border-color:var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin-top:16px}
+@media(max-width:560px){.ctl{grid-template-columns:minmax(0,1fr)}}
+.ctl label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.ctl label span{display:flex;justify-content:space-between}
+input[type=range]{accent-color:#FF5A36;width:100%;height:28px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;border:0;background:none;padding:9px 6px;min-height:42px;cursor:pointer;font:500 14px Geist,sans-serif;color:var(--mut)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form .full{grid-column:1/-1}
+@media(max-width:560px){.form{grid-template-columns:minmax(0,1fr)}}
+.plat-pick{display:flex;flex-wrap:wrap;gap:8px}
+.plat-pick label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;min-height:42px}
+.plat-pick input{accent-color:#FF5A36;width:16px;height:16px}
+.plat-pick label:has(input:checked){border-color:var(--ink)}
+.msg{font-size:14px;color:var(--mut);margin-top:12px;min-height:1.4em}
+.msg.err{color:#C4321A}
+.out{display:none;margin-top:20px;gap:14px}
+.out.on{display:grid}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs button{flex:none;border:1.5px solid var(--line);background:none;border-radius:999px;padding:8px 14px;font:500 14px Geist,sans-serif;cursor:pointer;min-height:40px;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.box{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.box header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut);background:var(--soft)}
+.box .txt{padding:14px;white-space:pre-wrap;font-size:15px}
+.box .ttl{font-size:18px;font-weight:600}
+.copy{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font:500 13px Geist,sans-serif;cursor:pointer;min-height:34px;color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.three div{padding:14px;text-align:center;border-right:1px solid var(--line)}
+.three div:last-child{border-right:0}
+.three b{display:block;font:800 26px Archivo,sans-serif;font-stretch:112%;white-space:nowrap}
+.three span{font-size:12px;color:var(--mut)}
+.three .hi{background:var(--acc);color:#fff}.three .hi span{color:#fff}
+.chips{padding:14px}
+.upg{border-top:1px solid var(--line)}
+.plans2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:560px){.plans2{grid-template-columns:minmax(0,1fr)}}
+.plans2 div{border:1.5px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px}
+.plans2 b{font:800 22px Archivo,sans-serif;font-stretch:112%}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal"><div class="wrap">
+<a class="logo" href="/" aria-label="Kickly, inicio"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30 32 4h24a4 4 0 0 1 4 4v24L34 58a4 4 0 0 1-5.6 0L6 35.6a4 4 0 0 1 0-5.6Z" fill="#FF5A36"/><circle cx="46" cy="18" r="5" fill="#fff"/><path d="M26 22v22M26 33l10-10M29 31l9 11" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>kickly</a>
+<div class="appbar" id="bar" hidden>
+<span class="badge" id="planBadge">Gratis</span>
+<span class="left" id="leftTxt"></span>
+<button class="btn sm" id="goPlans" type="button">Mejorar plan</button>
+<button class="btn sm" id="logout" type="button">Salir</button>
+</div>
+</div></nav>
+
+<main>
+<section class="view auth" id="vLoading"><p class="mut">Cargando…</p></section>
+
+<section class="view auth" id="vLogin">
+<h1 style="font-size:clamp(32px,6vw,44px)">Crea tu primer anuncio gratis.</h1>
+<p class="lead" style="margin-top:14px">Escribe tu email y te enviamos un enlace para entrar. Sin contraseñas.</p>
+<form id="loginForm">
+<label class="field">Email<input type="email" id="email" required autocomplete="email" placeholder="tu@email.com"></label>
+<button class="btn acc" type="submit" id="loginBtn">Enviarme el enlace</button>
+</form>
+<p class="msg" id="loginMsg"></p>
+<p class="mut" style="font-size:13px;margin-top:18px">Al continuar aceptas el <a href="/aviso-legal">aviso legal</a> y la <a href="/privacidad">política de privacidad</a>.</p>
+</section>
+
+<section class="view" id="vApp"><div class="wrap">
+<p class="msg" id="topMsg" role="status"></p>
+<div class="desk">
+
+<section class="panel" aria-labelledby="h1p">
+<h2 id="h1p">1 · Fotos <small id="count">0 fotos</small></h2>
+<div class="pad">
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Subir fotos">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5"/><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.6"/></svg>
+<b>Toca para subir o arrastra tus fotos</b>
+<span class="mut" style="font-size:14px">Hasta 8. La primera, con el artículo entero.</span>
+</div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div class="stage" id="stage"><canvas id="view"></canvas><span class="tag2" id="tag">Mejorada</span></div>
+<div class="thumbs" id="thumbs"></div>
+<div id="tools" hidden>
+<div class="row" style="margin-top:12px"><div class="seg" style="flex:1"><button id="bAfter" class="on" type="button">Mejorada</button><button id="bBefore" type="button">Original</button></div></div>
+<div class="ctl">
+<label><span>Formato</span><div class="seg" id="mode"><button type="button" data-m="crop" class="on">Recorte 3:4</button><button type="button" data-m="frame">Fondo estudio</button></div></label>
+<label><span>Fondo del estudio</span><div class="seg" id="bg"><button type="button" data-c="#FFFFFF" class="on">Blanco</button><button type="button" data-c="#EFEFEF">Gris</button><button type="button" data-c="#141414">Negro</button></div></label>
+<label><span>Luz <em id="vB"></em></span><input type="range" id="sB" min="-40" max="40"></label>
+<label><span>Contraste <em id="vC"></em></span><input type="range" id="sC" min="-30" max="40"></label>
+<label><span>Calidez <em id="vW"></em></span><input type="range" id="sW" min="-30" max="30"></label>
+<label><span>Nitidez <em id="vN"></em></span><input type="range" id="sN" min="0" max="100"></label>
+</div>
+<div class="row">
+<button class="btn ink sm" id="dlOne" type="button">Descargar esta foto</button>
+<button class="btn sm" id="dlAll" type="button">Descargar todas</button>
+<button class="btn sm" id="reset" type="button">Ajuste automático</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="h2p">
+<h2 id="h2p">2 · Anuncio <small>con IA</small></h2>
+<div class="pad">
+<div class="form">
+<label class="field">Marca<input type="text" id="fBrand" placeholder="Carhartt" autocomplete="off"></label>
+<label class="field">Artículo<input type="text" id="fType" placeholder="Sudadera con capucha" autocomplete="off"></label>
+<label class="field">Talla<input type="text" id="fSize" placeholder="M" autocomplete="off"></label>
+<label class="field">Color<input type="text" id="fColor" placeholder="Gris" autocomplete="off"></label>
+<label class="field">Estado<select id="fCond"><option>Nuevo con etiquetas</option><option>Nuevo sin etiquetas</option><option selected>Muy bueno</option><option>Bueno</option><option>Satisfactorio</option></select></label>
+<label class="field">Estilo del título<select id="fStyle"><option value="buscador">Para el buscador</option><option value="gancho">Con gancho</option></select></label>
+<label class="field full">Medidas y detalles<textarea id="fDet" placeholder="Axila a axila 58 cm, largo 70 cm. Logo bordado. Pequeña mancha en el puño."></textarea></label>
+<div class="field full">Plataformas
+<div class="plat-pick" id="plats">
+<label><input type="checkbox" value="vinted" checked>Vinted</label>
+<label><input type="checkbox" value="wallapop" checked>Wallapop</label>
+<label><input type="checkbox" value="facebook">Facebook Marketplace</label>
+<label><input type="checkbox" value="vestiaire">Vestiaire Collective</label>
+<label><input type="checkbox" value="ebay">eBay</label>
+<label><input type="checkbox" value="milanuncios">Milanuncios</label>
+</div></div>
+</div>
+<div class="row"><button class="btn acc" id="gen" type="button">Generar anuncio</button></div>
+<p class="msg" id="aiMsg">Con fotos subidas, la IA también las mira.</p>
+
+<div class="out" id="out">
+<div class="tabs" id="tabs" role="tablist" aria-label="Plataformas"></div>
+<div class="box"><header>Título <button class="copy" type="button" data-copy="oTitle">Copiar</button></header><div class="txt ttl" id="oTitle"></div></div>
+<div class="box"><header>Descripción <button class="copy" type="button" data-copy="oDesc">Copiar</button></header><div class="txt" id="oDesc"></div></div>
+<div class="box"><header>Precio con la regla del 20 %</header>
+<div class="three"><div class="hi"><b id="pPub"></b><span>Publícalo a</span></div><div><b id="pObj"></b><span>Lo que quieres cobrar</span></div><div><b id="pMin"></b><span>Tu mínimo</span></div></div>
+<div class="txt mut" id="pWhy" style="font-size:14px;border-top:1px solid var(--line)"></div></div>
+<div class="box"><header>Palabras clave</header><div class="chips" id="oKeys"></div></div>
+<div class="box"><header>Consejo</header><div class="txt" id="oTip"></div></div>
+</div>
+</div>
+
+<div class="pad upg" id="plans">
+<h3>Tu plan</h3>
+<p class="mut" id="planTxt" style="margin-top:6px"></p>
+<div class="toggle" role="group" aria-label="Periodo" style="margin-top:14px"><button type="button" class="on" data-per="monthly">Mensual</button><button type="button" data-per="yearly">Anual · 2 meses gratis</button></div>
+<div class="plans2">
+<div><span class="mut">Pro</span><b data-m="9,99 €/mes" data-y="99,90 €/año">9,99 €/mes</b><span class="mut" style="font-size:14px">100 anuncios al mes · 6 plataformas</span><button class="btn acc sm" type="button" data-buy="pro">Elegir Pro</button></div>
+<div><span class="mut">Reseller</span><b data-m="24,99 €/mes" data-y="249,90 €/año">24,99 €/mes</b><span class="mut" style="font-size:14px">Uso intensivo · todo lo de Pro</span><button class="btn sm" type="button" data-buy="reseller">Elegir Reseller</button></div>
+</div>
+<div class="row"><button class="btn sm" id="manage" type="button" hidden>Gestionar suscripción</button></div>
+<form id="redeem" class="row" style="align-items:end">
+<label class="field" style="flex:1;min-width:200px">¿Eres de Zero Club? Tu código<input type="text" id="code" placeholder="ZERO-000-XXXX" autocomplete="off"></label>
+<button class="btn sm" type="submit">Canjear</button>
+</form>
+<p class="msg" id="planMsg"></p>
+</div>
+</section>
+
+</div>
+</div></section>
+</main>
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>

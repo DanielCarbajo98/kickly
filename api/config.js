@@ -1,0 +1,9 @@
+// Datos públicos que necesita la app en el navegador (la clave "anon" de Supabase es pública por diseño).
+import { json } from './_lib.js';
+
+export function GET() {
+  return json({
+    supabaseUrl: process.env.SUPABASE_URL || '',
+    supabaseAnonKey: process.env.SUPABASE_ANON_KEY || ''
+  });
+}
