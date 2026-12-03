@@ -127,8 +127,8 @@ const PLATFORMS = [
 ];
 
 const PLANS = [
-  { id: 'free', name: 'Gratis', m: 0, y: 0, cta: 'Crear cuenta gratis', items: ['1 anuncio completo', 'Fotos mejoradas', 'Título, descripción y precio', 'Solo necesitas registrarte'] },
-  { id: 'pro', name: 'Pro', m: 9.99, y: 99.9, best: true, cta: 'Empezar con Pro', items: ['100 anuncios al mes', 'Las 6 plataformas', 'Fondo de estudio para tus fotos', 'Precio con la regla del 20 %', 'Próximamente: historial de anuncios'] },
+  { id: 'free', name: 'Gratis', m: 0, y: 0, cta: 'Crear cuenta gratis', items: ['1 anuncio completo', 'Título, descripción y precio', 'Nota del anuncio y revisión de fotos', 'Solo necesitas registrarte'] },
+  { id: 'pro', name: 'Pro', m: 9.99, y: 99.9, best: true, cta: 'Empezar con Pro', items: ['100 anuncios al mes', 'Las 6 plataformas', 'Fondo de estudio para tus fotos', 'Precio con la regla del 20 %', 'Revisión de fotos con IA', 'Historial y control de ventas'] },
   { id: 'reseller', name: 'Reseller', m: 24.99, y: 249.9, cta: 'Empezar con Reseller', items: ['600 anuncios al mes', 'Todo lo de Pro', 'Soporte prioritario', 'Próximamente: varios artículos a la vez', 'Próximamente: fondo eliminado con IA'] }
 ];
 const eur = n => n.toFixed(2).replace('.', ',').replace(',00', '') + ' €';
@@ -260,6 +260,8 @@ function home() {
 <div><h3>Fotos que paran el scroll</h3><p>Luz, color, nitidez y fondo de estudio para las plataformas que lo permiten. Para Vinted, que no admite fotos editadas, te dice qué enseñar. Todo en tu móvil.</p></div>
 <div><h3>Títulos que posicionan</h3><p>Escritos con las palabras que la gente busca en cada plataforma, no con adjetivos de relleno.</p></div>
 <div><h3>Descripciones honestas</h3><p>Estado, medidas y defectos contados con claridad. Menos preguntas y menos devoluciones.</p></div>
+<div><h3>Nota del anuncio</h3><p>Antes de publicar, Kickly puntúa tu anuncio, revisa tus fotos con IA y te dice qué falta: la etiqueta, las medidas, los defectos.</p></div>
+<div><h3>Control de ventas</h3><p>Tus anuncios guardados, lo que has vendido, lo que has ganado y cuánto te queda para los límites de Hacienda.</p></div>
 <div><h3>Precio con cabeza</h3><p>A cuánto publicar, cuánto esperar cobrar y de cuánto no bajar, según lo que se paga de verdad.</p></div>
 </div>
 </div></section>
@@ -487,7 +489,7 @@ function priceTool() {
 <label>Margen para la oferta<select id="mar"><option value="0.15">15 %</option><option value="0.2" selected>20 % (recomendado)</option><option value="0.25">25 %</option><option value="0.3">30 %</option></select></label>
 <label>Tu mínimo<select id="min"><option value="0.92">8 % bajo el objetivo</option><option value="0.88" selected>12 % bajo el objetivo</option><option value="0.85">15 % bajo el objetivo</option></select></label>
 </div>
-<div class="out" aria-live="polite">
+<div class="res" aria-live="polite">
 <div class="row hi"><div class="t"><span>Publícalo a</span></div><b id="rPub">60 €</b></div>
 <div class="row"><div class="t"><span>Cuánto esperas cobrar</span></div><b id="rObj">50 €</b></div>
 <div class="row"><div class="t"><span>No bajes de</span></div><b id="rMin">44 €</b></div>
@@ -556,7 +558,7 @@ function titleTool() {
 <label>Talla <span class="hint">o medida / capacidad</span><input id="tal" placeholder="M, 42, 128 GB…" value="M"></label>
 <label>Estado<select id="est"><option value="">Sin indicar</option><option>nuevo con etiqueta</option><option>nuevo sin etiqueta</option><option>como nuevo</option><option>muy buen estado</option><option>buen estado</option></select></label>
 </div>
-<div class="out" id="res" aria-live="polite"></div>
+<div class="res" id="res" aria-live="polite"></div>
 </form>
 <h2>La fórmula que usamos</h2>
 <p>Lo que escribiría alguien que lo busca, en orden: <strong>qué es, marca, detalle, color y talla</strong>. Sin adjetivos de relleno. Más fórmulas y una plantilla de descripción en <a href="/guias/titulos-y-descripciones">la guía de títulos y descripciones</a>.</p>
@@ -623,7 +625,7 @@ const pages = {
   'privacidad.html': simple('/privacidad', 'Privacidad · Kickly', 'Política de privacidad de Kickly.',
     `<h1>Política de privacidad</h1>
 <p style="margin-top:18px"><strong>Responsable</strong>: Daniel Carbajo Fernández · [TU NIF] · [TU EMAIL].</p>
-<h2>Qué datos tratamos</h2><ul><li>Datos de cuenta: email y contraseña cifrada.</li><li>Datos de pago: los gestiona el proveedor de pagos; Kickly no guarda números de tarjeta.</li><li>Contenido que generas: fotos que envías para redactar el anuncio y textos generados.</li></ul>
+<h2>Qué datos tratamos</h2><ul><li>Datos de cuenta: email y contraseña cifrada.</li><li>Datos de pago: los gestiona el proveedor de pagos; Kickly no guarda números de tarjeta.</li><li>Contenido que generas: los datos del artículo, los textos generados y las ventas que marques se guardan en tu historial hasta que los quites. Las fotos se envían a la IA para redactar el anuncio, pero no se guardan.</li></ul>
 <h2>Para qué</h2><p>Prestar el servicio, gestionar tu suscripción y enviarte avisos de tu cuenta.</p>
 <h2>Fotos</h2><p>Las mejoras de luz, color y recorte se hacen en tu dispositivo. Solo se envían a nuestro proveedor de IA las imágenes necesarias para redactar el anuncio.</p>
 <h2>Proveedores</h2><ul><li>Vercel: alojamiento de la web.</li><li>Supabase: cuentas de usuario y base de datos.</li><li>Stripe: cobro de las suscripciones.</li><li>Anthropic: inteligencia artificial que redacta los anuncios.</li></ul>

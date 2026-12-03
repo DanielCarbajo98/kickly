@@ -23,6 +23,15 @@ create table if not exists public.generations (
 );
 create index if not exists generations_user_date on public.generations (user_id, created_at desc);
 
+-- Historial: qué se generó y si se ha vendido (para el control de ventas)
+alter table public.generations add column if not exists title text;
+alter table public.generations add column if not exists item jsonb;
+alter table public.generations add column if not exists result jsonb;
+alter table public.generations add column if not exists sold boolean not null default false;
+alter table public.generations add column if not exists sold_price numeric(10,2);
+alter table public.generations add column if not exists sold_at timestamptz;
+alter table public.generations add column if not exists hidden boolean not null default false;
+
 -- Códigos de Zero Club: cada código da Pro de por vida a una sola cuenta
 create table if not exists public.club_codes (
   code text primary key,

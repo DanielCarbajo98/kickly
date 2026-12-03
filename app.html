@@ -80,6 +80,41 @@ input[type=range]{accent-color:#FF5A36;width:100%;height:28px}
 @media(max-width:560px){.plans2{grid-template-columns:minmax(0,1fr)}}
 .plans2 div{border:1.5px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px}
 .plans2 b{font:800 22px Archivo,sans-serif;font-stretch:112%}
+.score{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:16px;display:grid;gap:10px}
+.score .top{display:flex;align-items:center;gap:14px}
+.ring{--v:0;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,#FF5A36) calc(var(--v)*1%),var(--line) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;font:800 19px Archivo,sans-serif;font-stretch:112%}
+.score h3{font-size:17px}.score .sub{font-size:13px;color:var(--mut)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.checks li{display:flex;gap:8px;align-items:flex-start}
+.checks li::before{flex:none;width:18px;height:18px;border-radius:50%;margin-top:2px;font:700 12px/18px Geist,sans-serif;text-align:center}
+.checks li.ok::before{content:"✓";background:#1F9D55;color:#fff}
+.checks li.no::before{content:"!";background:#F2B233;color:#111}
+.checks li.ok{color:var(--mut)}
+.qwarn{font-size:13.5px;margin-top:10px;display:grid;gap:4px}
+.qwarn span{color:#B4321A}
+.shots{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.shots summary{font-size:15px}
+.shots ol{margin:10px 0 0;padding-left:20px;display:grid;gap:4px;color:var(--mut)}
+.box textarea,.box input.ed{width:100%;border:0;background:none;font:15px/1.55 Geist,sans-serif;color:var(--ink);padding:14px;resize:vertical;display:block}
+.box input.ed{font-size:18px;font-weight:600}
+.box textarea{min-height:220px}
+.box textarea:focus,.box input.ed:focus{outline:2px solid var(--acc);outline-offset:-2px}
+.cnt{font-size:12px;color:var(--mut)}.cnt.over{color:#C4321A;font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.list{display:grid;gap:8px;margin-top:14px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.item .t{font-weight:600;line-height:1.3}
+.item .m{font-size:13px;color:var(--mut)}
+.item .b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.item.sold{background:var(--soft)}
+.item.sold .t::after{content:" · Vendido";color:#1F9D55;font-weight:600;font-size:13px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.sum div{border:1px solid var(--line);border-radius:14px;padding:12px}
+.sum b{display:block;font:800 22px Archivo,sans-serif;font-stretch:112%}.sum span{font-size:12px;color:var(--mut)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
+.full-panel{grid-column:1/-1}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
@@ -124,6 +159,12 @@ input[type=range]{accent-color:#FF5A36;width:100%;height:28px}
 <input type="file" id="file" accept="image/*" multiple hidden>
 <div class="stage" id="stage"><canvas id="view"></canvas><span class="tag2" id="tag">Mejorada</span></div>
 <div class="thumbs" id="thumbs"></div>
+<div class="qwarn" id="qwarn" aria-live="polite"></div>
+<details class="shots" id="shots"><summary>Fotos que venden: qué hacer <span class="mut" id="shotsCat"></span></summary>
+<p class="mut" style="margin-top:8px">Luz de día junto a una ventana, sin flash. Fondo liso y siempre el mismo. Nada personal en la foto.</p>
+<ol id="shotList"></ol>
+<p style="margin-top:8px"><a href="/guias/fotos-para-vender" target="_blank" rel="noopener">Guía completa de fotos</a></p>
+</details>
 <div id="tools" hidden>
 <p class="mut" style="font-size:13.5px;margin-top:12px;padding:10px 12px;border:1px solid #F3C9BD;background:#FFF4F0;border-radius:10px"><b style="color:#111">Ojo con Vinted:</b> sus normas no permiten publicar fotos editadas. Para Vinted sube tus fotos originales. Las mejoradas úsalas en Wallapop, eBay y el resto, y siempre mostrando el artículo tal como es.</p>
 <div class="row" style="margin-top:12px"><div class="seg" style="flex:1"><button id="bAfter" class="on" type="button">Mejorada</button><button id="bBefore" type="button">Original</button></div></div>
@@ -139,6 +180,8 @@ input[type=range]{accent-color:#FF5A36;width:100%;height:28px}
 <button class="btn ink sm" id="dlOne" type="button">Descargar esta foto</button>
 <button class="btn sm" id="dlAll" type="button">Descargar todas</button>
 <button class="btn sm" id="reset" type="button">Ajuste automático</button>
+<button class="btn sm" id="first" type="button">Hacer principal</button>
+<button class="btn sm" id="del" type="button">Quitar foto</button>
 </div>
 </div>
 </div>
@@ -154,7 +197,11 @@ input[type=range]{accent-color:#FF5A36;width:100%;height:28px}
 <label class="field">Color<input type="text" id="fColor" placeholder="Gris" autocomplete="off"></label>
 <label class="field">Estado<select id="fCond"><option>Nuevo con etiquetas</option><option>Nuevo sin etiquetas</option><option selected>Muy bueno</option><option>Bueno</option><option>Satisfactorio</option></select></label>
 <label class="field">Estilo del título<select id="fStyle"><option value="buscador">Para el buscador</option><option value="gancho">Con gancho</option></select></label>
-<label class="field full">Medidas y detalles<textarea id="fDet" placeholder="Axila a axila 58 cm, largo 70 cm. Logo bordado. Pequeña mancha en el puño."></textarea></label>
+<label class="field">Medidas<input type="text" id="fMeasure" placeholder="Axila a axila 58 cm, largo 70 cm" autocomplete="off"></label>
+<label class="field">Qué incluye<input type="text" id="fIncl" placeholder="Caja, ticket, cordones extra…" autocomplete="off"></label>
+<label class="field full">Defectos <span style="font-size:12px">(decirlos evita devoluciones)</span><input type="text" id="fDefects" placeholder="Pequeña mancha en el puño · o escribe: ninguno" autocomplete="off"></label>
+<label class="field full">Más detalles<textarea id="fDet" placeholder="Logo bordado, tejido grueso, edición limitada…"></textarea></label>
+<label class="field">Lo que te costó <span style="font-size:12px">(opcional, para tu ganancia)</span><input type="number" inputmode="decimal" min="0" step="0.5" id="fCost" placeholder="0"></label>
 <div class="field full">Plataformas
 <div class="plat-pick" id="plats">
 <label><input type="checkbox" value="vinted" checked>Vinted</label>
@@ -165,16 +212,24 @@ input[type=range]{accent-color:#FF5A36;width:100%;height:28px}
 <label><input type="checkbox" value="milanuncios">Milanuncios</label>
 </div></div>
 </div>
+<div class="score" id="score" aria-live="polite">
+<div class="top"><div class="ring" id="ring"><b id="scoreN">0</b></div><div><h3>Nota del anuncio</h3><p class="sub" id="scoreSub">Rellena los datos y sube fotos para subirla.</p></div></div>
+<ul class="checks" id="checks"></ul>
+</div>
 <div class="row"><button class="btn acc" id="gen" type="button">Generar anuncio</button></div>
 <p class="msg" id="aiMsg">Con fotos subidas, la IA también las mira.</p>
 
 <div class="out" id="out">
 <div class="tabs" id="tabs" role="tablist" aria-label="Plataformas"></div>
-<div class="box"><header>Título <button class="copy" type="button" data-copy="oTitle">Copiar</button></header><div class="txt ttl" id="oTitle"></div></div>
-<div class="box"><header>Descripción <button class="copy" type="button" data-copy="oDesc">Copiar</button></header><div class="txt" id="oDesc"></div></div>
+<div class="box"><header><span>Título · <span class="cnt" id="cTitle"></span></span><button class="copy" type="button" data-copy="oTitle">Copiar</button></header><input class="ed" id="oTitle" aria-label="Título del anuncio"></div>
+<div class="box"><header><span>Descripción · <span class="cnt" id="cDesc"></span></span><button class="copy" type="button" data-copy="oDesc">Copiar</button></header><textarea id="oDesc" aria-label="Descripción del anuncio"></textarea></div>
+<div class="acts"><button class="btn ink sm" id="copyAll" type="button">Copiar todo</button><a class="btn sm" id="openPlat" target="_blank" rel="noopener" href="#">Abrir</a><span class="mut" id="saveMsg" style="font-size:13px;align-self:center"></span></div>
 <div class="box"><header>Precio con la regla del 20 %</header>
 <div class="three"><div class="hi"><b id="pPub"></b><span>Publícalo a</span></div><div><b id="pObj"></b><span>Lo que quieres cobrar</span></div><div><b id="pMin"></b><span>Tu mínimo</span></div></div>
 <div class="txt mut" id="pWhy" style="font-size:14px;border-top:1px solid var(--line)"></div></div>
+<div class="box" id="profitBox" hidden><header>Tu ganancia</header><div class="txt" id="oProfit"></div></div>
+<div class="box"><header>Revisión de tus fotos <span id="fotoNota"></span></header><div class="txt" id="oFotos" style="white-space:normal"></div></div>
+<div class="box" id="detBox" hidden><header>Leído en las etiquetas <button class="copy" type="button" id="useDet">Usar</button></header><div class="txt" id="oDet"></div></div>
 <div class="box"><header>Palabras clave</header><div class="chips" id="oKeys"></div></div>
 <div class="box"><header>Consejo</header><div class="txt" id="oTip"></div></div>
 </div>
@@ -185,8 +240,8 @@ input[type=range]{accent-color:#FF5A36;width:100%;height:28px}
 <p class="mut" id="planTxt" style="margin-top:6px"></p>
 <div class="toggle" role="group" aria-label="Periodo" style="margin-top:14px"><button type="button" class="on" data-per="monthly">Mensual</button><button type="button" data-per="yearly">Anual · 2 meses gratis</button></div>
 <div class="plans2">
-<div><span class="mut">Pro</span><b data-m="9,99 €/mes" data-y="99,90 €/año">9,99 €/mes</b><span class="mut" style="font-size:14px">100 anuncios al mes · 6 plataformas</span><button class="btn acc sm" type="button" data-buy="pro">Elegir Pro</button></div>
-<div><span class="mut">Reseller</span><b data-m="24,99 €/mes" data-y="249,90 €/año">24,99 €/mes</b><span class="mut" style="font-size:14px">Uso intensivo · todo lo de Pro</span><button class="btn sm" type="button" data-buy="reseller">Elegir Reseller</button></div>
+<div><span class="mut">Pro</span><b data-m="9,99 €/mes" data-y="99,90 €/año">9,99 €/mes</b><span class="mut" style="font-size:14px">100 anuncios al mes · revisión de fotos · historial</span><button class="btn acc sm" type="button" data-buy="pro">Elegir Pro</button></div>
+<div><span class="mut">Reseller</span><b data-m="24,99 €/mes" data-y="249,90 €/año">24,99 €/mes</b><span class="mut" style="font-size:14px">600 anuncios al mes · todo lo de Pro</span><button class="btn sm" type="button" data-buy="reseller">Elegir Reseller</button></div>
 </div>
 <div class="row"><button class="btn sm" id="manage" type="button" hidden>Gestionar suscripción</button></div>
 <form id="redeem" class="row" style="align-items:end">
@@ -194,6 +249,16 @@ input[type=range]{accent-color:#FF5A36;width:100%;height:28px}
 <button class="btn sm" type="submit">Canjear</button>
 </form>
 <p class="msg" id="planMsg"></p>
+</div>
+</section>
+
+<section class="panel full-panel" aria-labelledby="h3p">
+<h2 id="h3p">3 · Tus anuncios <small id="histCount"></small></h2>
+<div class="pad">
+<p class="mut" style="font-size:14px">Todo lo que generas se guarda aquí. Márcalo como vendido para llevar tus cuentas.</p>
+<div class="sum" id="sum"></div>
+<p class="mut" id="dac7" style="font-size:13px;margin-top:10px"></p>
+<div class="list" id="hist"><p class="mut">Aún no has creado ningún anuncio.</p></div>
 </div>
 </section>
 
