@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de precio para Vinted y Wallapop (gratis)</title>
+<meta name="description" content="Calcula a cuánto publicar en Vinted o Wallapop para cobrar lo que quieres: precio de publicación, objetivo y mínimo. Gratis y sin registro.">
+<link rel="canonical" href="https://kickly.app/herramientas/calculadora-de-precio">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kickly">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Calculadora de precio para Vinted y Wallapop (gratis)">
+<meta property="og:description" content="Calcula a cuánto publicar en Vinted o Wallapop para cobrar lo que quieres: precio de publicación, objetivo y mínimo. Gratis y sin registro.">
+<meta property="og:url" content="https://kickly.app/herramientas/calculadora-de-precio">
+<meta property="og:image" content="https://kickly.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF5A36">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Geist:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Geist:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/k.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Kickly","url":"https://kickly.app","logo":"https://kickly.app/apple-touch-icon.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://kickly.app/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://kickly.app/herramientas"},{"@type":"ListItem","position":3,"name":"Calculadora de precio","item":"https://kickly.app/herramientas/calculadora-de-precio"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de precio para Vinted y Wallapop","url":"https://kickly.app/herramientas/calculadora-de-precio","description":"Calcula a cuánto publicar en Vinted o Wallapop para cobrar lo que quieres: precio de publicación, objetivo y mínimo. Gratis y sin registro.","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"Kickly","url":"https://kickly.app","logo":"https://kickly.app/apple-touch-icon.png"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo calcula el precio de publicación?","acceptedAnswer":{"@type":"Answer","text":"Suma un 20 % (o el margen que elijas) a lo que quieres cobrar y redondea a un precio que queda natural: al euro por debajo de 20 € y a múltiplos de 5 € por encima."}},{"@type":"Question","name":"¿Qué es el precio mínimo?","acceptedAnswer":{"@type":"Answer","text":"El precio del que no deberías bajar al negociar. Por defecto, un 12 % por debajo de tu objetivo."}},{"@type":"Question","name":"¿Y si no sé cuánto pedir?","acceptedAnswer":{"@type":"Answer","text":"Busca el mismo artículo entre los vendidos en Vinted o Wallapop y parte de ahí. Si lo compraste para revender, usa el modo «Desde lo que me costó»."}}]}</script>
+</head>
+<body>
+<nav class="nav" aria-label="Principal"><div class="wrap">
+<a class="logo" href="/" aria-label="Kickly, inicio"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30 32 4h24a4 4 0 0 1 4 4v24L34 58a4 4 0 0 1-5.6 0L6 35.6a4 4 0 0 1 0-5.6Z" fill="#FF5A36"/><circle cx="46" cy="18" r="5" fill="#fff"/><path d="M26 22v22M26 33l10-10M29 31l9 11" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>kickly</a>
+<ul>
+<li class="hide-s"><a href="/#plataformas">Plataformas</a></li>
+<li class="hide-s"><a href="/#precios">Precios</a></li>
+<li class="hide-s"><a href="/guias">Guías</a></li>
+<li class="hide-s"><a href="/herramientas">Herramientas gratis</a></li>
+<li><a class="btn acc sm" href="/app">Prueba gratis</a></li>
+</ul>
+</div></nav>
+<main><section class="wrap band"><div class="prose">
+<p class="crumbs"><a href="/">Inicio</a> / <a href="/herramientas">Herramientas</a> / Calculadora de precio</p>
+<h1>Calculadora de precio para Vinted y Wallapop</h1>
+<p class="lead" style="margin-top:18px">Dinos lo que quieres cobrar y te decimos a cuánto publicarlo, para que el regateo juegue a tu favor.</p>
+<form class="tool" id="calc" onsubmit="return false">
+<div class="toggle" role="group" aria-label="Modo" style="margin-top:0;justify-self:start"><button type="button" class="on" data-mode="obj">Quiero cobrar…</button><button type="button" data-mode="cost">Desde lo que me costó</button></div>
+<div class="grid">
+<label id="lObj">Lo que quieres cobrar (€)<input id="obj" type="number" inputmode="decimal" min="1" step="0.5" value="50"></label>
+<label id="lCost" hidden>Lo que te costó (€)<input id="cost" type="number" inputmode="decimal" min="0" step="0.5" value="30"></label>
+<label id="lGain" hidden>Lo que quieres ganar (€)<input id="gain" type="number" inputmode="decimal" min="0" step="0.5" value="15"></label>
+<label>Margen para la oferta<select id="mar"><option value="0.15">15 %</option><option value="0.2" selected>20 % (recomendado)</option><option value="0.25">25 %</option><option value="0.3">30 %</option></select></label>
+<label>Tu mínimo<select id="min"><option value="0.92">8 % bajo el objetivo</option><option value="0.88" selected>12 % bajo el objetivo</option><option value="0.85">15 % bajo el objetivo</option></select></label>
+</div>
+<div class="out" aria-live="polite">
+<div class="row hi"><div class="t"><span>Publícalo a</span></div><b id="rPub">60 €</b></div>
+<div class="row"><div class="t"><span>Cuánto esperas cobrar</span></div><b id="rObj">50 €</b></div>
+<div class="row"><div class="t"><span>No bajes de</span></div><b id="rMin">44 €</b></div>
+<p class="mut" id="rTxt" style="font-size:15px"></p>
+</div>
+</form>
+<h2>Cómo usar la calculadora</h2>
+<ol>
+<li>Busca tu artículo entre los <strong>vendidos</strong> y decide un precio realista.</li>
+<li>Escríbelo en «Lo que quieres cobrar» y publica al precio que te damos.</li>
+<li>Cuando te oferten, cierra cerca de tu objetivo y nunca por debajo de tu mínimo.</li>
+</ol>
+<p>Si revendes, el modo «Desde lo que me costó» suma la ganancia que buscas al coste. Por qué funciona, en <a href="/guias/regla-del-20">la guía de la regla del 20 %</a>.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cómo calcula el precio de publicación?</summary><p>Suma un 20 % (o el margen que elijas) a lo que quieres cobrar y redondea a un precio que queda natural: al euro por debajo de 20 € y a múltiplos de 5 € por encima.</p></details>
+<details><summary>¿Qué es el precio mínimo?</summary><p>El precio del que no deberías bajar al negociar. Por defecto, un 12 % por debajo de tu objetivo.</p></details>
+<details><summary>¿Y si no sé cuánto pedir?</summary><p>Busca el mismo artículo entre los vendidos en Vinted o Wallapop y parte de ahí. Si lo compraste para revender, usa el modo «Desde lo que me costó».</p></details>
+<h2>¿Y el anuncio entero?</h2>
+<p>Kickly te da el precio, el título y la descripción para seis plataformas a partir de tus fotos. El primero es gratis.</p>
+<p style="margin-top:20px"><a class="btn acc" href="/app">Crear mi anuncio gratis</a></p>
+</div></section></main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const round = (n) => n < 20 ? Math.ceil(n) : Math.ceil(n / 5) * 5;
+  const e = n => (Math.round(n * 100) / 100).toLocaleString('es-ES') + ' €';
+  let mode = 'obj';
+  function calc() {
+    const m = +$('mar').value, mn = +$('min').value;
+    const obj = mode === 'obj' ? +$('obj').value : (+$('cost').value || 0) + (+$('gain').value || 0);
+    if (!(obj > 0)) { $('rTxt').textContent = 'Escribe un precio mayor que 0.'; return; }
+    const pub = round(obj * (1 + m)), min = Math.round(obj * mn * 2) / 2;
+    $('rPub').textContent = e(pub); $('rObj').textContent = e(obj); $('rMin').textContent = e(min);
+    $('rTxt').textContent = 'Si te ofertan ' + e(Math.round(pub * 0.8)) + ', contraoferta cerca de ' + e(obj) + '. Si ofrecen menos de ' + e(min) + ', no aceptes.';
+  }
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
+    $('lObj').hidden = mode !== 'obj'; $('lCost').hidden = $('lGain').hidden = mode !== 'cost'; calc();
+  }));
+  ['obj', 'cost', 'gain', 'mar', 'min'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+}
+</script>
+<footer><div class="wrap">
+<div><a class="logo" href="/" style="margin-bottom:10px"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 30 32 4h24a4 4 0 0 1 4 4v24L34 58a4 4 0 0 1-5.6 0L6 35.6a4 4 0 0 1 0-5.6Z" fill="#FF5A36"/><circle cx="46" cy="18" r="5" fill="#fff"/><path d="M26 22v22M26 33l10-10M29 31l9 11" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>kickly</a><p>Anuncios de segunda mano que se venden antes. Hecho en Zaragoza.</p></div>
+<div><b>Plataformas</b><ul><li><a href="/vinted">Vinted</a></li><li><a href="/wallapop">Wallapop</a></li><li><a href="/facebook-marketplace">Facebook Marketplace</a></li><li><a href="/vestiaire-collective">Vestiaire Collective</a></li><li><a href="/ebay">eBay</a></li><li><a href="/milanuncios">Milanuncios</a></li></ul></div>
+<div><b>Recursos</b><ul><li><a href="/guias">Guías para vender</a></li><li><a href="/guias/como-vender-en-vinted">Cómo vender en Vinted</a></li><li><a href="/guias/hacienda-vinted-wallapop">Hacienda y DAC7</a></li><li><a href="/herramientas/calculadora-de-precio">Calculadora de precio</a></li><li><a href="/herramientas/generador-de-titulos">Generador de títulos</a></li><li><a href="/#precios">Precios</a></li></ul></div>
+<div><b>Legal</b><ul><li><a href="/aviso-legal">Aviso legal</a></li><li><a href="/privacidad">Privacidad</a></li></ul></div>
+</div>
+<div class="wrap" style="display:block;margin-top:28px">© 2026 Kickly · kickly.app · Kickly no está afiliado a Vinted, Wallapop, Meta, Vestiaire Collective, eBay ni Milanuncios.</div>
+</footer>
+</body>
+</html>

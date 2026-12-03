@@ -2,11 +2,13 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { GUIDES } from './guides.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://kickly.app';
 const TODAY = '2026-12-03';
 const START = '/app';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Geist:wght@400;500;600&display=swap';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
@@ -16,13 +18,13 @@ const LOGO = `<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"
 const PLATFORMS = [
   {
     slug: 'vinted', name: 'Vinted', short: 'Ropa de segunda mano',
-    title: 'Generador de anuncios para Vinted: fotos, título, descripción y precio',
-    desc: 'Crea anuncios de Vinted que venden: fotos mejoradas, títulos optimizados para el buscador, descripción completa y precio con margen para negociar. Prueba gratis.',
+    title: 'Generador de anuncios para Vinted con IA | Kickly',
+    desc: 'Crea anuncios de Vinted que venden: título que sale en el buscador, descripción completa y precio con margen para negociar. Gratis.',
     h1: 'Anuncios para Vinted que se venden antes',
     intro: 'En Vinted compiten miles de prendas iguales. Gana la que tiene mejor primera foto, el título que coincide con lo que la gente busca y un precio que deja sitio a la oferta.',
     tips: [
       ['Título', 'Marca + prenda + detalle clave + color + talla. Es lo que la gente escribe en el buscador: "Sudadera Carhartt WIP logo bordado gris M".'],
-      ['Fotos', 'Primera foto con la prenda entera, recta y con luz natural. Después trasera, etiqueta de marca, etiqueta de talla y cualquier defecto.'],
+      ['Fotos', 'Hasta 20 fotos, hechas por ti. La primera, con la prenda entera, recta y con luz natural; después trasera, etiquetas y defectos. Ojo: las normas de Vinted no permiten editar las imágenes, así que súbelas tal cual.'],
       ['Descripción', 'Estado real, medidas de axila a axila y largo, y los defectos a la vista. Evita devoluciones y malas valoraciones.'],
       ['Precio', 'Mira lo que se ha vendido, no lo que está publicado, y publica un 20 % por encima de lo que quieres cobrar: casi todo el mundo oferta.']
     ],
@@ -34,7 +36,7 @@ const PLATFORMS = [
   },
   {
     slug: 'wallapop', name: 'Wallapop', short: 'Todo tipo de artículos',
-    title: 'Generador de anuncios para Wallapop: título, descripción y precio',
+    title: 'Generador de anuncios para Wallapop con IA | Kickly',
     desc: 'Haz anuncios de Wallapop que destacan: fotos limpias, títulos claros, descripciones completas y un precio pensado para la negociación. Primer anuncio gratis.',
     h1: 'Anuncios para Wallapop que reciben mensajes',
     intro: 'En Wallapop se regatea mucho y se compra cerca. Un buen anuncio responde a las preguntas antes de que te las hagan y deja margen para el regateo.',
@@ -52,7 +54,7 @@ const PLATFORMS = [
   },
   {
     slug: 'facebook-marketplace', name: 'Facebook Marketplace', short: 'Venta local',
-    title: 'Anuncios para Facebook Marketplace: descripción y precio con IA',
+    title: 'Anuncios para Facebook Marketplace con IA | Kickly',
     desc: 'Crea anuncios para Facebook Marketplace con fotos cuidadas, título claro, descripción que genera confianza y precio con margen. Prueba Kickly gratis.',
     h1: 'Anuncios para Facebook Marketplace que generan confianza',
     intro: 'En Marketplace se compra a vecinos. La confianza vende: fotos reales, datos claros y una descripción que no deje dudas.',
@@ -70,7 +72,7 @@ const PLATFORMS = [
   },
   {
     slug: 'vestiaire-collective', name: 'Vestiaire Collective', short: 'Moda de lujo',
-    title: 'Anuncios para Vestiaire Collective: descripciones de moda de lujo',
+    title: 'Anuncios para Vestiaire Collective con IA | Kickly',
     desc: 'Redacta anuncios para Vestiaire Collective con el nivel que pide el lujo: estado detallado, materiales, medidas y fotos de estudio. Prueba Kickly gratis.',
     h1: 'Anuncios para Vestiaire Collective al nivel del lujo',
     intro: 'Quien compra lujo de segunda mano quiere detalle y confianza. Cada defecto, cada material y cada medida cuentan.',
@@ -88,7 +90,7 @@ const PLATFORMS = [
   },
   {
     slug: 'ebay', name: 'eBay', short: 'Coleccionistas y extranjero',
-    title: 'Generador de anuncios para eBay: títulos y descripciones que venden',
+    title: 'Generador de anuncios para eBay con IA | Kickly',
     desc: 'Crea anuncios para eBay con títulos llenos de palabras clave, descripciones completas y precios realistas para compradores de toda Europa. Prueba gratis.',
     h1: 'Anuncios para eBay que encuentran a su coleccionista',
     intro: 'eBay llega a compradores de otros países y a coleccionistas. Los títulos con palabras clave exactas y las descripciones completas marcan la diferencia.',
@@ -106,7 +108,7 @@ const PLATFORMS = [
   },
   {
     slug: 'milanuncios', name: 'Milanuncios', short: 'Anuncios clasificados',
-    title: 'Anuncios para Milanuncios: título, descripción y precio con IA',
+    title: 'Anuncios para Milanuncios con IA | Kickly',
     desc: 'Redacta anuncios para Milanuncios claros y completos, con fotos mejoradas y precio con margen para negociar. Primer anuncio gratis con Kickly.',
     h1: 'Anuncios para Milanuncios claros y completos',
     intro: 'En Milanuncios se vende de todo y la gente compara rápido. Un anuncio limpio y completo se lleva los contactos.',
@@ -126,8 +128,8 @@ const PLATFORMS = [
 
 const PLANS = [
   { id: 'free', name: 'Gratis', m: 0, y: 0, cta: 'Crear cuenta gratis', items: ['1 anuncio completo', 'Fotos mejoradas', 'Título, descripción y precio', 'Solo necesitas registrarte'] },
-  { id: 'pro', name: 'Pro', m: 9.99, y: 99.9, best: true, cta: 'Empezar con Pro', items: ['100 anuncios al mes', 'Las 6 plataformas', 'Fondo de estudio para tus fotos', 'Precio con la regla del 20 %', 'Historial de anuncios'] },
-  { id: 'reseller', name: 'Reseller', m: 24.99, y: 249.9, cta: 'Empezar con Reseller', items: ['Uso intensivo con límite justo', 'Todo lo de Pro', 'Varios artículos a la vez', 'Soporte prioritario', 'Próximamente: fondo eliminado con IA'] }
+  { id: 'pro', name: 'Pro', m: 9.99, y: 99.9, best: true, cta: 'Empezar con Pro', items: ['100 anuncios al mes', 'Las 6 plataformas', 'Fondo de estudio para tus fotos', 'Precio con la regla del 20 %', 'Próximamente: historial de anuncios'] },
+  { id: 'reseller', name: 'Reseller', m: 24.99, y: 249.9, cta: 'Empezar con Reseller', items: ['600 anuncios al mes', 'Todo lo de Pro', 'Soporte prioritario', 'Próximamente: varios artículos a la vez', 'Próximamente: fondo eliminado con IA'] }
 ];
 const eur = n => n.toFixed(2).replace('.', ',').replace(',00', '') + ' €';
 
@@ -137,10 +139,11 @@ const FAQ_HOME = [
   ['¿Kickly publica los anuncios por mí?', 'No. Las plataformas no permiten apps externas que publiquen por ti y pueden bloquear cuentas que las usan. Kickly te deja todo listo para copiar y lo publicas tú en un minuto, sin riesgo.'],
   ['¿Cómo calcula el precio?', 'Mira lo que se paga por artículos parecidos y su estado, y aplica la regla del 20 %: te dice a cuánto publicar, cuánto esperar cobrar y tu mínimo.'],
   ['¿Puedo cancelar cuando quiera?', 'Sí. Sin permanencia: cancelas desde tu cuenta y mantienes el acceso hasta el final del periodo pagado.'],
+  ['¿Puedo subir fotos editadas a Vinted?', 'No. Las normas de Vinted no permiten editar las imágenes: usa tus fotos originales. Las fotos mejoradas de Kickly son para Wallapop, eBay y el resto, siempre mostrando el artículo tal como es.'],
   ['¿Qué pasa con mis fotos?', 'Las mejoras de luz, color y recorte se hacen en tu propio dispositivo. Solo se envían a la IA las imágenes necesarias para redactar el anuncio.']
 ];
 
-function head({ title, desc, path, extra = [] }) {
+function head({ title, desc, path, extra = [], type = 'website', published }) {
   const url = SITE + path;
   return `<!DOCTYPE html>
 <html lang="es">
@@ -151,7 +154,7 @@ function head({ title, desc, path, extra = [] }) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${type}">${published ? `\n<meta property="article:published_time" content="${published}">\n<meta property="article:modified_time" content="${TODAY}">` : ''}
 <meta property="og:site_name" content="Kickly">
 <meta property="og:locale" content="es_ES">
 <meta property="og:title" content="${esc(title)}">
@@ -167,7 +170,9 @@ function head({ title, desc, path, extra = [] }) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="${FONTS}">
+<link rel="stylesheet" href="${FONTS}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="${FONTS}"></noscript>
 <link rel="stylesheet" href="/assets/k.css">
 ${extra.join('\n')}
 </head>
@@ -177,7 +182,8 @@ ${extra.join('\n')}
 <ul>
 <li class="hide-s"><a href="/#plataformas">Plataformas</a></li>
 <li class="hide-s"><a href="/#precios">Precios</a></li>
-<li class="hide-s"><a href="/guias/regla-del-20">Guía de precios</a></li>
+<li class="hide-s"><a href="/guias">Guías</a></li>
+<li class="hide-s"><a href="/herramientas">Herramientas gratis</a></li>
 <li><a class="btn acc sm" href="${START}">Prueba gratis</a></li>
 </ul>
 </div></nav>
@@ -187,7 +193,7 @@ ${extra.join('\n')}
 const foot = `<footer><div class="wrap">
 <div><a class="logo" href="/" style="margin-bottom:10px">${LOGO}kickly</a><p>Anuncios de segunda mano que se venden antes. Hecho en Zaragoza.</p></div>
 <div><b>Plataformas</b><ul>${PLATFORMS.map(p => `<li><a href="/${p.slug}">${p.name}</a></li>`).join('')}</ul></div>
-<div><b>Recursos</b><ul><li><a href="/guias/regla-del-20">La regla del 20 %</a></li><li><a href="/#precios">Precios</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></div>
+<div><b>Recursos</b><ul><li><a href="/guias">Guías para vender</a></li><li><a href="/guias/como-vender-en-vinted">Cómo vender en Vinted</a></li><li><a href="/guias/hacienda-vinted-wallapop">Hacienda y DAC7</a></li><li><a href="/herramientas/calculadora-de-precio">Calculadora de precio</a></li><li><a href="/herramientas/generador-de-titulos">Generador de títulos</a></li><li><a href="/#precios">Precios</a></li></ul></div>
 <div><b>Legal</b><ul><li><a href="/aviso-legal">Aviso legal</a></li><li><a href="/privacidad">Privacidad</a></li></ul></div>
 </div>
 <div class="wrap" style="display:block;margin-top:28px">© 2026 Kickly · kickly.app · Kickly no está afiliado a Vinted, Wallapop, Meta, Vestiaire Collective, eBay ni Milanuncios.</div>
@@ -214,8 +220,8 @@ function home() {
     description: 'Generador de anuncios de segunda mano: fotos mejoradas, título, descripción y precio para Vinted, Wallapop, Facebook Marketplace, Vestiaire Collective, eBay y Milanuncios.',
     offers: PLANS.map(p => ({ '@type': 'Offer', name: p.name, price: p.m.toFixed(2), priceCurrency: 'EUR' })) };
   return head({
-    title: 'Kickly · Anuncios para Vinted, Wallapop y más en 1 minuto',
-    desc: 'Sube las fotos y Kickly te da el anuncio listo: fotos mejoradas, título que posiciona, descripción completa y precio con margen. Vinted, Wallapop, eBay y más. Primer anuncio gratis.',
+    title: 'Kickly: anuncios para Vinted y Wallapop en 1 minuto',
+    desc: 'Sube las fotos y Kickly te da el anuncio listo: título que posiciona, descripción y precio con margen. Para Vinted, Wallapop, eBay y más. Primero gratis.',
     path: '/',
     extra: [ld(ORG), ld({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Kickly', url: SITE, inLanguage: 'es' }), ld(app), ld(faqLd(FAQ_HOME))]
   }) + `<main>
@@ -223,7 +229,7 @@ function home() {
 <div>
 <span class="pill"><i></i>Primer anuncio gratis</span>
 <h1>Tu anuncio de segunda mano, listo para vender en 1 minuto.</h1>
-<p class="lead" style="margin-top:20px">Sube las fotos. Kickly las mejora, escribe el título y la descripción y te dice a cuánto publicar para Vinted, Wallapop, Facebook Marketplace, Vestiaire Collective, eBay y Milanuncios.</p>
+<p class="lead" style="margin-top:20px">Sube las fotos. Kickly escribe el título y la descripción, te dice a cuánto publicar y prepara tus fotos para Vinted, Wallapop, Facebook Marketplace, Vestiaire Collective, eBay y Milanuncios.</p>
 <div class="ctas"><a class="btn acc" href="${START}">Crear mi primer anuncio gratis</a><a class="btn" href="#como-funciona">Ver cómo funciona</a></div>
 <small>Sin tarjeta. Solo necesitas registrarte con tu email.</small>
 </div>
@@ -246,12 +252,12 @@ function home() {
 <section class="band" id="como-funciona"><div class="wrap">
 <h2>Tres pasos. Un minuto.</h2>
 <ol class="steps">
-<li><h3>Sube tus fotos</h3><p class="mut" style="margin-top:8px">Desde el móvil, hasta 8 fotos. Kickly corrige la luz y el color, enfoca y recorta al formato de cada plataforma.</p></li>
+<li><h3>Sube tus fotos</h3><p class="mut" style="margin-top:8px">Desde el móvil, hasta 8 fotos. Kickly las mira para escribir el anuncio y, donde está permitido, corrige la luz, enfoca y recorta.</p></li>
 <li><h3>Rellena lo básico</h3><p class="mut" style="margin-top:8px">Marca, prenda, talla y estado. La IA mira tus fotos y escribe el título, la descripción y las palabras clave.</p></li>
 <li><h3>Copia y publica</h3><p class="mut" style="margin-top:8px">Copias el texto, descargas las fotos y lo publicas tú. Tu cuenta, siempre segura.</p></li>
 </ol>
 <div class="feat">
-<div><h3>Fotos que paran el scroll</h3><p>Luz, color, nitidez y fondo de estudio blanco, gris o negro. Todo en tu móvil, sin apps.</p></div>
+<div><h3>Fotos que paran el scroll</h3><p>Luz, color, nitidez y fondo de estudio para las plataformas que lo permiten. Para Vinted, que no admite fotos editadas, te dice qué enseñar. Todo en tu móvil.</p></div>
 <div><h3>Títulos que posicionan</h3><p>Escritos con las palabras que la gente busca en cada plataforma, no con adjetivos de relleno.</p></div>
 <div><h3>Descripciones honestas</h3><p>Estado, medidas y defectos contados con claridad. Menos preguntas y menos devoluciones.</p></div>
 <div><h3>Precio con cabeza</h3><p>A cuánto publicar, cuánto esperar cobrar y de cuánto no bajar, según lo que se paga de verdad.</p></div>
@@ -277,6 +283,13 @@ function home() {
 <div class="toggle" role="group" aria-label="Periodo de facturación"><button type="button" class="on" data-per="m">Mensual</button><button type="button" data-per="y">Anual · 2 meses gratis</button></div>
 <div class="prices">${plansHtml}</div>
 <div class="club"><span><b>¿Eres miembro de Zero Club?</b> Tienes Kickly Pro gratis de por vida.</span><a class="btn sm" href="${START}?plan=zero-club">Activar con mi membresía</a></div>
+</div></section>
+
+<section class="band" id="guias"><div class="wrap">
+<h2>Aprende a vender más. Gratis.</h2>
+<p class="lead" style="margin-top:14px">Guías claras y herramientas sin registro para vender mejor en Vinted, Wallapop y el resto.</p>
+<div class="cards">${TOOLS.map(t => toolCard(...t)).join('')}${['como-vender-en-vinted', 'fotos-para-vender', 'hacienda-vinted-wallapop', 'vinted-o-wallapop'].map(s => card(G[s])).join('')}</div>
+<p style="margin-top:22px"><a class="btn" href="/guias">Ver todas las guías</a></p>
 </div></section>
 
 <section class="soft band" id="preguntas"><div class="wrap" style="max-width:860px">
@@ -317,13 +330,15 @@ function platform(p) {
 ${p.tips.map(([h, t]) => `<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join('\n')}
 <h2>Lo que hace Kickly por ti</h2>
 <ul>
-<li><strong>Mejora tus fotos</strong>: luz, color, nitidez, recorte y fondo de estudio.</li>
+${p.slug === 'vinted' ? '<li><strong>Te dice qué fotos hacer</strong>: Vinted no admite fotos editadas, así que Kickly te ayuda a hacerlas bien desde el principio.</li>' : '<li><strong>Mejora tus fotos</strong>: luz, color, nitidez y recorte, sin cambiar cómo es el artículo.</li>'}
 <li><strong>Escribe el título y la descripción</strong> pensando en cómo se busca en ${p.name}.</li>
 <li><strong>Te da tres precios</strong>: a cuánto publicar, cuánto cobrar y tu mínimo, con <a href="/guias/regla-del-20">la regla del 20 %</a>.</li>
 <li><strong>Lo publicas tú</strong>: copias, pegas y listo. Tu cuenta nunca corre riesgo.</li>
 </ul>
 <h2>Preguntas frecuentes sobre ${p.name}</h2>
 ${faqHtml(p.faq)}
+<h2>Guías relacionadas</h2>
+<ul>${relatedFor(p.slug).map(g => `<li><a href="/guias/${g.slug}">${esc(g.h1)}</a></li>`).join('')}<li><a href="/herramientas/calculadora-de-precio">Calculadora de precio gratis</a></li><li><a href="/herramientas/generador-de-titulos">Generador de títulos gratis</a></li></ul>
 <h2>Otras plataformas</h2>
 <p>${others.map(o => `<a href="/${o.slug}">Anuncios para ${o.name}</a>`).join(' · ')}</p>
 </div></section>
@@ -332,24 +347,15 @@ ${faqHtml(p.faq)}
 ` + foot;
 }
 
-function guide() {
+const REGLA = (() => {
   const rows = [[20, 24, 18], [50, 60, 45], [100, 120, 90], [200, 240, 180]];
-  const faq = [
-    ['¿Por qué publicar un 20 % por encima?', 'Porque en las webs de segunda mano casi todo el mundo oferta a la baja. Si publicas al precio que quieres, acabas cobrando menos.'],
-    ['¿Funciona en todas las plataformas?', 'Funciona donde se negocia: Vinted, Wallapop, Facebook Marketplace y Milanuncios. En plataformas de precio fijo, como algunas subastas o tiendas, ajusta la estrategia.'],
-    ['¿Y si nadie me hace ofertas?', 'Probablemente te has pasado del precio de mercado. Baja un 10 % tras una semana sin interesados.']
-  ];
-  return head({
+  return {
+    slug: 'regla-del-20', cat: 'Precio', updated: '2026-12-03',
     title: 'La regla del 20 %: qué precio poner en Vinted y Wallapop',
     desc: 'Cómo poner precio a lo que vendes en Vinted o Wallapop: publica un 20 % por encima, deja que te oferten y cierra en tu precio. Ejemplos y tabla.',
-    path: '/guias/regla-del-20',
-    extra: [ld(ORG), ld(crumbLd([['Inicio', '/'], ['Guías', '/guias/regla-del-20'], ['La regla del 20 %', '/guias/regla-del-20']])),
-      ld({ '@context': 'https://schema.org', '@type': 'Article', headline: 'La regla del 20 %: qué precio poner en Vinted y Wallapop', inLanguage: 'es', datePublished: TODAY, dateModified: TODAY, author: { '@type': 'Organization', name: 'Kickly' }, publisher: ORG }),
-      ld(faqLd(faq))]
-  }) + `<main><section class="wrap band"><div class="prose">
-<p class="crumbs"><a href="/">Inicio</a> / Guías / La regla del 20 %</p>
-<h1>La regla del 20 %: el precio que ganas negociando</h1>
-<p class="lead" style="margin-top:18px">Si quieres cobrar 100 €, publica a 120 €. El comprador te ofertará a la baja, cerraréis en 100 € y se irá contento pensando que ha ahorrado 20 €. Tú ya contabas con ello.</p>
+    h1: 'La regla del 20 %: el precio que ganas negociando',
+    lead: 'Si quieres cobrar 100 €, publica a 120 €. El comprador te ofertará a la baja, cerraréis en 100 € y se irá contento pensando que ha ahorrado 20 €. Tú ya contabas con ello.',
+    body: `
 <h2>Por qué funciona</h2>
 <p>En Vinted, Wallapop o Marketplace casi nadie compra al precio publicado: se oferta. Si publicas justo al precio que quieres, la oferta te lo baja y cobras menos. Si cuentas con la oferta desde el principio, el regateo juega a tu favor.</p>
 <h2>Los 4 pasos</h2>
@@ -359,6 +365,7 @@ function guide() {
 <li><strong>Deja que te oferten</strong> y cierra en tu precio objetivo.</li>
 <li><strong>Fija tu mínimo</strong>, un 10–15 % por debajo del objetivo, y no bajes de ahí.</li>
 </ol>
+<p>Hazlo en segundos con la <a href="/herramientas/calculadora-de-precio">calculadora de precio gratis</a>.</p>
 <h2>Ejemplos</h2>
 <div class="scroll"><table><thead><tr><th class="n">Quieres cobrar</th><th class="n">Lo publicas a</th><th class="n">Oferta típica</th><th class="n">Cerráis en</th><th class="n">Él cree que ahorra</th></tr></thead>
 <tbody>${rows.map(([a, b, c]) => `<tr><td class="n">${a} €</td><td class="n">${b} €</td><td class="n">${c} €</td><td class="n">${a} €</td><td class="n">${b - a} €</td></tr>`).join('')}</tbody></table></div>
@@ -366,10 +373,233 @@ function guide() {
 <p>El 20 % de más tiene que seguir siendo un precio creíble. Si te pasas del precio de mercado, nadie oferta: simplemente pasan de largo. Por eso el punto de partida siempre es lo que se paga de verdad.</p>
 <h2>Kickly lo calcula por ti</h2>
 <p>Cuando generas un anuncio, Kickly te da los tres precios: a cuánto publicar, cuánto esperar cobrar y tu mínimo.</p>
-<p style="margin-top:20px"><a class="btn acc" href="${START}">Probar gratis</a></p>
+<p style="margin-top:20px"><a class="btn acc" href="${START}">Probar gratis</a></p>`,
+    faq: [
+      ['¿Por qué publicar un 20 % por encima?', 'Porque en las webs de segunda mano casi todo el mundo oferta a la baja. Si publicas al precio que quieres, acabas cobrando menos.'],
+      ['¿Funciona en todas las plataformas?', 'Funciona donde se negocia: Vinted, Wallapop, Facebook Marketplace y Milanuncios. En plataformas de precio fijo, como algunas subastas o tiendas, ajusta la estrategia.'],
+      ['¿Y si nadie me hace ofertas?', 'Probablemente te has pasado del precio de mercado. Baja un 10 % tras una semana sin interesados.']
+    ],
+    related: ['como-vender-en-vinted', 'como-vender-en-wallapop', 'vinted-o-wallapop']
+  };
+})();
+
+const ALL_GUIDES = [GUIDES[0], REGLA, ...GUIDES.slice(1)];
+const G = Object.fromEntries(ALL_GUIDES.map(g => [g.slug, g]));
+const relatedFor = slug => ({
+  vinted: ['como-vender-en-vinted', 'fotos-para-vender', 'titulos-y-descripciones'],
+  wallapop: ['como-vender-en-wallapop', 'vinted-o-wallapop', 'regla-del-20'],
+  'facebook-marketplace': ['regla-del-20', 'fotos-para-vender', 'titulos-y-descripciones'],
+  'vestiaire-collective': ['vender-zapatillas', 'fotos-para-vender', 'titulos-y-descripciones'],
+  ebay: ['vender-zapatillas', 'titulos-y-descripciones', 'hacienda-vinted-wallapop'],
+  milanuncios: ['regla-del-20', 'como-vender-en-wallapop', 'fotos-para-vender']
+}[slug] || []).map(s => G[s]);
+
+const PUBLISHED = '2026-12-03';
+const card = g => `<a href="/guias/${g.slug}"><small>${esc(g.cat)}</small><b>${esc(g.h1)}</b><span>${esc(g.desc)}</span></a>`;
+const toolCard = (u, cat, t, d) => `<a href="${u}"><small>${cat}</small><b>${t}</b><span>${d}</span></a>`;
+const TOOLS = [
+  ['/herramientas/calculadora-de-precio', 'Herramienta gratis', 'Calculadora de precio para Vinted y Wallapop', 'A cuánto publicar, cuánto cobrar y tu mínimo, con la regla del 20 %. Sin registro.'],
+  ['/herramientas/generador-de-titulos', 'Herramienta gratis', 'Generador de títulos para Vinted, Wallapop y eBay', 'Escribe marca, prenda, color y talla, y copia el título para cada plataforma. Sin registro.']
+];
+
+function guidePage(g) {
+  const url = '/guias/' + g.slug;
+  return head({
+    title: g.title, desc: g.desc, path: url, type: 'article', published: PUBLISHED,
+    extra: [ld(ORG), ld(crumbLd([['Inicio', '/'], ['Guías', '/guias'], [g.h1, url]])),
+      ld({ '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: 'es', mainEntityOfPage: SITE + url, image: SITE + '/og.png', datePublished: PUBLISHED, dateModified: TODAY, author: { '@type': 'Organization', name: 'Kickly', url: SITE }, publisher: ORG }),
+      ld(faqLd(g.faq))]
+  }) + `<main><section class="wrap band"><div class="prose">
+<p class="crumbs"><a href="/">Inicio</a> / <a href="/guias">Guías</a> / ${esc(g.cat)}</p>
+<h1>${esc(g.h1)}</h1>
+<p class="lead" style="margin-top:18px">${esc(g.lead)}</p>
+<p class="mut" style="font-size:14px;margin-top:14px">Actualizada el 3 de diciembre de 2026 · Equipo de Kickly</p>
+${g.body}
+<h2>Preguntas frecuentes</h2>
+${faqHtml(g.faq)}
+</div>
+<h2 style="margin-top:56px">Sigue leyendo</h2>
+<div class="cards">${g.related.map(s => card(G[s])).join('')}</div>
+</section>
+<section class="wrap band" style="padding-top:0"><div class="cta"><div><h2>Tu anuncio, hecho en un minuto.</h2><p style="margin-top:10px">Título, descripción y precio para seis plataformas. El primero es gratis.</p></div><a class="btn acc" href="${START}">Crear cuenta gratis</a></div></section>
+</main>
+` + foot;
+}
+
+function guidesHub() {
+  return head({
+    title: 'Guías para vender en Vinted, Wallapop y más | Kickly',
+    desc: 'Guías gratis para vender de segunda mano: Vinted, Wallapop, fotos, títulos, precios, zapatillas y Hacienda. Claras, prácticas y actualizadas.',
+    path: '/guias',
+    extra: [ld(ORG), ld(crumbLd([['Inicio', '/'], ['Guías', '/guias']])),
+      ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Guías para vender de segunda mano', url: SITE + '/guias', inLanguage: 'es',
+        hasPart: ALL_GUIDES.map(g => ({ '@type': 'Article', headline: g.h1, url: SITE + '/guias/' + g.slug })) })]
+  }) + `<main><section class="wrap band">
+<p class="crumbs"><a href="/">Inicio</a> / Guías</p>
+<h1>Guías para vender de segunda mano</h1>
+<p class="lead" style="margin-top:18px">Lo que funciona en Vinted, Wallapop y el resto: fotos, títulos, precios y lo que tienes que saber de Hacienda. Sin humo.</p>
+<div class="cards">${ALL_GUIDES.map(card).join('')}</div>
+<h2 style="margin-top:64px">Herramientas gratis</h2>
+<div class="cards">${TOOLS.map(t => toolCard(...t)).join('')}</div>
+</section></main>
+` + foot;
+}
+
+function toolsHub() {
+  return head({
+    title: 'Herramientas gratis para vender en Vinted y Wallapop',
+    desc: 'Calculadora de precio con la regla del 20 % y generador de títulos para Vinted, Wallapop, eBay y más. Gratis y sin registro.',
+    path: '/herramientas',
+    extra: [ld(ORG), ld(crumbLd([['Inicio', '/'], ['Herramientas', '/herramientas']]))]
+  }) + `<main><section class="wrap band">
+<p class="crumbs"><a href="/">Inicio</a> / Herramientas</p>
+<h1>Herramientas gratis para vender</h1>
+<p class="lead" style="margin-top:18px">Úsalas sin registrarte. Cuando quieras el anuncio completo, con descripción y fotos, está Kickly.</p>
+<div class="cards">${TOOLS.map(t => toolCard(...t)).join('')}</div>
+<h2 style="margin-top:64px">Guías más leídas</h2>
+<div class="cards">${['como-vender-en-vinted', 'regla-del-20', 'hacienda-vinted-wallapop'].map(s => card(G[s])).join('')}</div>
+</section></main>
+` + foot;
+}
+
+const toolLd = (name, url, desc) => ({ '@context': 'https://schema.org', '@type': 'WebApplication', name, url: SITE + url, description: desc, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'es', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: ORG });
+
+function priceTool() {
+  const url = '/herramientas/calculadora-de-precio';
+  const desc = 'Calcula a cuánto publicar en Vinted o Wallapop para cobrar lo que quieres: precio de publicación, objetivo y mínimo. Gratis y sin registro.';
+  const faq = [
+    ['¿Cómo calcula el precio de publicación?', 'Suma un 20 % (o el margen que elijas) a lo que quieres cobrar y redondea a un precio que queda natural: al euro por debajo de 20 € y a múltiplos de 5 € por encima.'],
+    ['¿Qué es el precio mínimo?', 'El precio del que no deberías bajar al negociar. Por defecto, un 12 % por debajo de tu objetivo.'],
+    ['¿Y si no sé cuánto pedir?', 'Busca el mismo artículo entre los vendidos en Vinted o Wallapop y parte de ahí. Si lo compraste para revender, usa el modo «Desde lo que me costó».']
+  ];
+  return head({ title: 'Calculadora de precio para Vinted y Wallapop (gratis)', desc, path: url,
+    extra: [ld(ORG), ld(crumbLd([['Inicio', '/'], ['Herramientas', '/herramientas'], ['Calculadora de precio', url]])), ld(toolLd('Calculadora de precio para Vinted y Wallapop', url, desc)), ld(faqLd(faq))]
+  }) + `<main><section class="wrap band"><div class="prose">
+<p class="crumbs"><a href="/">Inicio</a> / <a href="/herramientas">Herramientas</a> / Calculadora de precio</p>
+<h1>Calculadora de precio para Vinted y Wallapop</h1>
+<p class="lead" style="margin-top:18px">Dinos lo que quieres cobrar y te decimos a cuánto publicarlo, para que el regateo juegue a tu favor.</p>
+<form class="tool" id="calc" onsubmit="return false">
+<div class="toggle" role="group" aria-label="Modo" style="margin-top:0;justify-self:start"><button type="button" class="on" data-mode="obj">Quiero cobrar…</button><button type="button" data-mode="cost">Desde lo que me costó</button></div>
+<div class="grid">
+<label id="lObj">Lo que quieres cobrar (€)<input id="obj" type="number" inputmode="decimal" min="1" step="0.5" value="50"></label>
+<label id="lCost" hidden>Lo que te costó (€)<input id="cost" type="number" inputmode="decimal" min="0" step="0.5" value="30"></label>
+<label id="lGain" hidden>Lo que quieres ganar (€)<input id="gain" type="number" inputmode="decimal" min="0" step="0.5" value="15"></label>
+<label>Margen para la oferta<select id="mar"><option value="0.15">15 %</option><option value="0.2" selected>20 % (recomendado)</option><option value="0.25">25 %</option><option value="0.3">30 %</option></select></label>
+<label>Tu mínimo<select id="min"><option value="0.92">8 % bajo el objetivo</option><option value="0.88" selected>12 % bajo el objetivo</option><option value="0.85">15 % bajo el objetivo</option></select></label>
+</div>
+<div class="out" aria-live="polite">
+<div class="row hi"><div class="t"><span>Publícalo a</span></div><b id="rPub">60 €</b></div>
+<div class="row"><div class="t"><span>Cuánto esperas cobrar</span></div><b id="rObj">50 €</b></div>
+<div class="row"><div class="t"><span>No bajes de</span></div><b id="rMin">44 €</b></div>
+<p class="mut" id="rTxt" style="font-size:15px"></p>
+</div>
+</form>
+<h2>Cómo usar la calculadora</h2>
+<ol>
+<li>Busca tu artículo entre los <strong>vendidos</strong> y decide un precio realista.</li>
+<li>Escríbelo en «Lo que quieres cobrar» y publica al precio que te damos.</li>
+<li>Cuando te oferten, cierra cerca de tu objetivo y nunca por debajo de tu mínimo.</li>
+</ol>
+<p>Si revendes, el modo «Desde lo que me costó» suma la ganancia que buscas al coste. Por qué funciona, en <a href="/guias/regla-del-20">la guía de la regla del 20 %</a>.</p>
 <h2>Preguntas frecuentes</h2>
 ${faqHtml(faq)}
+<h2>¿Y el anuncio entero?</h2>
+<p>Kickly te da el precio, el título y la descripción para seis plataformas a partir de tus fotos. El primero es gratis.</p>
+<p style="margin-top:20px"><a class="btn acc" href="${START}">Crear mi anuncio gratis</a></p>
 </div></section></main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const round = (n) => n < 20 ? Math.ceil(n) : Math.ceil(n / 5) * 5;
+  const e = n => (Math.round(n * 100) / 100).toLocaleString('es-ES') + ' €';
+  let mode = 'obj';
+  function calc() {
+    const m = +$('mar').value, mn = +$('min').value;
+    const obj = mode === 'obj' ? +$('obj').value : (+$('cost').value || 0) + (+$('gain').value || 0);
+    if (!(obj > 0)) { $('rTxt').textContent = 'Escribe un precio mayor que 0.'; return; }
+    const pub = round(obj * (1 + m)), min = Math.round(obj * mn * 2) / 2;
+    $('rPub').textContent = e(pub); $('rObj').textContent = e(obj); $('rMin').textContent = e(min);
+    $('rTxt').textContent = 'Si te ofertan ' + e(Math.round(pub * 0.8)) + ', contraoferta cerca de ' + e(obj) + '. Si ofrecen menos de ' + e(min) + ', no aceptes.';
+  }
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b));
+    $('lObj').hidden = mode !== 'obj'; $('lCost').hidden = $('lGain').hidden = mode !== 'cost'; calc();
+  }));
+  ['obj', 'cost', 'gain', 'mar', 'min'].forEach(id => $(id).addEventListener('input', calc));
+  calc();
+}
+</script>
+` + foot;
+}
+
+function titleTool() {
+  const url = '/herramientas/generador-de-titulos';
+  const desc = 'Genera gratis títulos para Vinted, Wallapop, eBay y más: escribe marca, artículo, color y talla y copia el título adaptado a cada plataforma. Sin registro.';
+  const faq = [
+    ['¿Cómo debe ser un buen título para Vinted?', 'Marca, prenda, detalle, color y talla, en ese orden. Son las palabras que escribe la gente en el buscador.'],
+    ['¿Por qué cambia el título según la plataforma?', 'Cada buscador funciona distinto: en Wallapop gana un título corto, en Vinted uno descriptivo con talla y en eBay uno muy completo, con un máximo de 80 caracteres.'],
+    ['¿Usa inteligencia artificial?', 'No, este generador aplica las fórmulas que mejor funcionan y es gratis. Kickly, con IA, además mira tus fotos y escribe la descripción y el precio.']
+  ];
+  return head({ title: 'Generador de títulos para Vinted y Wallapop (gratis)', desc, path: url,
+    extra: [ld(ORG), ld(crumbLd([['Inicio', '/'], ['Herramientas', '/herramientas'], ['Generador de títulos', url]])), ld(toolLd('Generador de títulos para Vinted y Wallapop', url, desc)), ld(faqLd(faq))]
+  }) + `<main><section class="wrap band"><div class="prose">
+<p class="crumbs"><a href="/">Inicio</a> / <a href="/herramientas">Herramientas</a> / Generador de títulos</p>
+<h1>Generador de títulos para Vinted, Wallapop y eBay</h1>
+<p class="lead" style="margin-top:18px">Rellena lo que sepas y copia el título adaptado a cada plataforma. Gratis y sin registro.</p>
+<form class="tool" id="gen" onsubmit="return false">
+<div class="grid">
+<label>Artículo<input id="art" placeholder="Sudadera, zapatillas, bolso…" value="Sudadera"></label>
+<label>Marca<input id="mar" placeholder="Carhartt WIP, Nike…" value="Carhartt WIP"></label>
+<label>Modelo o detalle <span class="hint">lo que lo hace especial</span><input id="det" placeholder="logo bordado, Air Force 1…" value="logo bordado"></label>
+<label>Color<input id="col" placeholder="gris, blanco y negro…" value="gris"></label>
+<label>Talla <span class="hint">o medida / capacidad</span><input id="tal" placeholder="M, 42, 128 GB…" value="M"></label>
+<label>Estado<select id="est"><option value="">Sin indicar</option><option>nuevo con etiqueta</option><option>nuevo sin etiqueta</option><option>como nuevo</option><option>muy buen estado</option><option>buen estado</option></select></label>
+</div>
+<div class="out" id="res" aria-live="polite"></div>
+</form>
+<h2>La fórmula que usamos</h2>
+<p>Lo que escribiría alguien que lo busca, en orden: <strong>qué es, marca, detalle, color y talla</strong>. Sin adjetivos de relleno. Más fórmulas y una plantilla de descripción en <a href="/guias/titulos-y-descripciones">la guía de títulos y descripciones</a>.</p>
+<h2>Preguntas frecuentes</h2>
+${faqHtml(faq)}
+<h2>¿Y la descripción?</h2>
+<p>Kickly mira tus fotos y escribe el título, la descripción y el precio para cada plataforma. El primero es gratis.</p>
+<p style="margin-top:20px"><a class="btn acc" href="${START}">Crear mi anuncio gratis</a></p>
+</div></section></main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const v = id => $(id).value.trim().replace(/\\s+/g, ' ');
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  const j = a => cap(a.filter(Boolean).join(' '));
+  const shoes = /zapatilla|deportiva|bota|sneaker|zapato/i;
+  const P = [
+    ['Vinted', d => j(shoes.test(d.art) ? [d.mar, d.det, d.col, d.tal] : [d.art, d.mar, d.det, d.col, d.tal]), 0],
+    ['Wallapop', d => j([d.art, d.mar, d.det, d.tal]), 0],
+    ['eBay', d => j([d.mar, d.det, d.art, d.col, d.tal ? 'talla ' + d.tal : '', d.est]), 80],
+    ['Vestiaire Collective', d => j([d.mar, d.art, d.det, d.col]), 0],
+    ['Facebook Marketplace', d => j([d.art, d.mar, d.det, d.est]), 0],
+    ['Milanuncios', d => j([d.art, d.mar, d.det, d.col, d.tal, d.est]), 0]
+  ];
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function run() {
+    const lo = x => x ? x[0].toLowerCase() + x.slice(1) : x;
+    const d = { art: lo(v('art')), mar: v('mar'), det: v('det'), col: v('col'), tal: v('tal'), est: $('est').value };
+    if (!d.art && !d.mar) { $('res').innerHTML = '<p class="mut">Escribe al menos el artículo o la marca.</p>'; return; }
+    $('res').innerHTML = P.map(([n, f, max], i) => {
+      const t = f(d);
+      const warn = max && t.length > max ? '<span class="warn">Pasa de ' + max + ' caracteres: acórtalo.</span>' : '';
+      return '<div class="row' + (i === 0 ? ' hi' : '') + '"><div class="t"><span>' + n + ' · ' + t.length + ' caracteres</span><p>' + esc(t) + '</p>' + warn + '</div><button type="button" data-t="' + esc(t) + '">Copiar</button></div>';
+    }).join('');
+  }
+  $('res').addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-t]'); if (!b) return;
+    navigator.clipboard?.writeText(b.dataset.t).then(() => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1400); });
+  });
+  ['art', 'mar', 'det', 'col', 'tal', 'est'].forEach(id => $(id).addEventListener('input', run));
+  run();
+}
+</script>
 ` + foot;
 }
 
@@ -379,7 +609,10 @@ function simple(path, title, desc, body, robots) {
 
 const pages = {
   'index.html': home(),
-  'guias/regla-del-20.html': guide(),
+  'guias.html': guidesHub(),
+  'herramientas.html': toolsHub(),
+  'herramientas/calculadora-de-precio.html': priceTool(),
+  'herramientas/generador-de-titulos.html': titleTool(),
   'aviso-legal.html': simple('/aviso-legal', 'Aviso legal · Kickly', 'Aviso legal de Kickly.',
     `<h1>Aviso legal</h1>
 <p style="margin-top:18px"><strong>Titular</strong>: Daniel Carbajo Fernández · NIF: [TU NIF] · Domicilio: [TU DIRECCIÓN FISCAL] · Contacto: [TU EMAIL].</p>
@@ -400,15 +633,16 @@ const pages = {
     `<h1>Esta página no existe.</h1><p class="lead" style="margin-top:18px">Puede que la hayamos movido.</p><p style="margin-top:24px"><a class="btn acc" href="/">Ir al inicio</a></p>`, true)
 };
 for (const p of PLATFORMS) pages[p.slug + '.html'] = platform(p);
+for (const g of ALL_GUIDES) pages['guias/' + g.slug + '.html'] = guidePage(g);
 
 for (const [f, html] of Object.entries(pages)) {
   const out = join(ROOT, f); mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, html);
 }
 
-const urls = ['/', ...PLATFORMS.map(p => '/' + p.slug), '/guias/regla-del-20'];
+const urls = ['/', ...PLATFORMS.map(p => '/' + p.slug), '/guias', ...ALL_GUIDES.map(g => '/guias/' + g.slug), '/herramientas', ...TOOLS.map(t => t[0])];
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${TODAY}</lastmod><priority>${u === '/' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
+${urls.map(u => `  <url><loc>${SITE}${u === '/' ? '/' : u}</loc><lastmod>${TODAY}</lastmod><priority>${u === '/' ? '1.0' : u.split('/').length > 2 ? '0.7' : '0.8'}</priority></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /app\n\nSitemap: ${SITE}/sitemap.xml\n`);

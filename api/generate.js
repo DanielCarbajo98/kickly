@@ -7,7 +7,7 @@ const clean = (s, n = 400) => String(s ?? '').replace(/[\u0000-\u001f]+/g, ' ').
 const cleanText = (s, n) => String(s ?? '').replace(/\r/g, '').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
 
 const PLATFORM_RULES = {
-  vinted: 'Vinted: título con Marca + prenda + detalle + color + talla (máx. 60 caracteres). Descripción con estado, talla, medidas (axila a axila y largo) y defectos. Cierra con "Envío en 24 h. Acepto ofertas razonables."',
+  vinted: 'Vinted: título con Marca + prenda + detalle + color + talla (máx. 60 caracteres). Descripción con estado, talla, medidas (axila a axila y largo) y defectos. Cierra con "Envío en 24 h. Acepto ofertas razonables." Normas de Vinted: no menciones otras webs, no uses marcas distintas a la del artículo ni frases como "inspirado en", y si es un lote dilo en el título.',
   wallapop: 'Wallapop: título corto y directo (máx. 50 caracteres): qué es, marca y modelo. Descripción con estado, qué incluye, motivo de venta y envío o entrega en mano.',
   facebook: 'Facebook Marketplace: título sencillo (máx. 60 caracteres). Descripción cercana que genere confianza: estado, medidas, zona de entrega y si se puede ver o probar.',
   vestiaire: 'Vestiaire Collective: tono de moda de lujo, preciso y sobrio. Título con marca, modelo y material. Descripción con estado detallado, materiales, medidas, accesorios incluidos y procedencia. Sin exageraciones.',
