@@ -230,7 +230,7 @@ $('dlOne').onclick = () => photos[cur] && save(cur);
 $('dlAll').onclick = async () => { for (let i = 0; i < photos.length; i++) { await save(i); await new Promise(r => setTimeout(r, 300)); } };
 
 // ---------- Anuncio con IA ----------
-const FIELDS = ['fBrand', 'fType', 'fSize', 'fColor', 'fCond', 'fStyle', 'fMeasure', 'fIncl', 'fDefects', 'fDet', 'fCost'];
+const FIELDS = ['fBrand', 'fType', 'fSize', 'fColor', 'fCond', 'fStyle', 'fMeasure', 'fIncl', 'fDefects', 'fDet', 'fCost', 'fRefs'];
 const LIMIT = { vinted: 60, wallapop: 50, facebook: 60, vestiaire: 80, ebay: 80, milanuncios: 60 };
 const OPEN = {
   vinted: 'https://www.vinted.es/items/new', wallapop: 'https://es.wallapop.com/app/catalog/upload',
@@ -318,7 +318,7 @@ $('gen').addEventListener('click', async () => {
     const images = await Promise.all(photos.slice(0, 5).map(p => smallB64(origCanvas(p.img))));
     const body = { platforms, style: $('fStyle').value, images,
       fields: { brand: val('fBrand'), type: val('fType'), size: val('fSize'), color: val('fColor'), cond: $('fCond').value,
-        measure: val('fMeasure'), incl: val('fIncl'), defects: val('fDefects'), det: val('fDet'), cost: $('fCost').value } };
+        measure: val('fMeasure'), incl: val('fIncl'), defects: val('fDefects'), det: val('fDet'), cost: $('fCost').value, refs: val('fRefs') } };
     const r = await api('/api/generate', { method: 'POST', body: JSON.stringify(body) });
     me = { ...me, usage: r.usage }; paintMe();
     result = r; resultId = r.id; tab = platforms[0];
@@ -348,6 +348,11 @@ function paintResult() {
   const pr = result.precio;
   $('pPub').textContent = pr.publicar + ' €'; $('pObj').textContent = pr.objetivo + ' €'; $('pMin').textContent = pr.minimo + ' €';
   $('pWhy').textContent = `Publícalo a ${pr.publicar} €. Te ofertarán a la baja y cerraréis cerca de ${pr.objetivo} €: el comprador siente que ahorra ${pr.publicar - pr.objetivo} € y tú cobras lo que ya tenías pensado. No bajes de ${pr.minimo} €.`;
+  const src = [];
+  if (pr.comparables) src.push(`Basado en ${pr.comparables.n} ventas reales en Kickly (${pr.comparables.query}): normalmente entre ${pr.comparables.min} y ${pr.comparables.max} €, mediana ${pr.comparables.mediana} €.`);
+  if (pr.refs) src.push(`Tus referencias: mediana ${pr.refs.mediana} € (${pr.refs.n} precios).`);
+  if (!src.length) src.push('Precio estimado por la IA. Para afinarlo, escribe en «Precios que has visto» lo que se ha pagado por artículos iguales.');
+  $('pWhy').textContent += ' ' + src.join(' ');
   const cost = +pr.coste || 0;
   $('profitBox').hidden = !cost;
   if (cost) $('oProfit').innerHTML = `Te costó ${eur(cost)}. Si cierras en <b>${eur(pr.objetivo)}</b> ganas <b>${eur(pr.objetivo - cost)}</b>. En tu mínimo (${eur(pr.minimo)}), ${pr.minimo - cost >= 0 ? 'ganas ' + eur(pr.minimo - cost) : '<b style="color:#C4321A">pierdes ' + eur(cost - pr.minimo) + '</b>: sube el mínimo'}. Las comisiones y el envío pueden variar según la plataforma.`;
@@ -433,7 +438,7 @@ $('hist').addEventListener('click', async e => {
   }
   if (a === 'sold') {
     const sug = h?.precio?.objetivo || '';
-    row.querySelector('.b').innerHTML = `<label class="m" style="display:flex;gap:6px;align-items:center">¿Por cuánto? <input type="number" min="0" step="0.5" value="${sug}" style="width:90px;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;font:15px Geist,sans-serif;background:var(--card);color:var(--ink)"></label><button class="copy" data-a="soldok">Guardar</button>`;
+    row.querySelector('.b').innerHTML = `<label class="m" style="display:flex;gap:6px;align-items:center">¿Por cuánto se vendió? <input type="number" min="0" step="0.5" value="${sug}" style="width:90px;padding:6px 8px;border:1.5px solid var(--line);border-radius:10px;font:15px Geist,sans-serif;background:var(--card);color:var(--ink)"></label><button class="copy" data-a="soldok">Guardar</button>`;
     row.querySelector('input').focus();
     return;
   }

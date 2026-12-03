@@ -37,6 +37,8 @@ export async function POST(request) {
     defectos: clean(f.defects, 300), incluye: clean(f.incl, 200), detalles: clean(f.det, 800)
   };
   const coste = Math.max(0, Math.min(100000, +f.cost || 0));
+  // Precios que el usuario ha visto en artículos iguales (los escribe él a mano)
+  const refs = String(f.refs || '').match(/\d+(?:[.,]\d+)?/g)?.map(x => +x.replace(',', '.')).filter(n => n > 0 && n < 100000).slice(0, 12) || [];
   if (!fields.prenda) return json({ error: 'Indica al menos qué artículo es.' }, 400);
   const platforms = (Array.isArray(body.platforms) ? body.platforms : []).filter(p => PLATFORMS[p]).slice(0, 6);
   if (!platforms.length) return json({ error: 'Elige al menos una plataforma.' }, 400);
@@ -52,6 +54,14 @@ export async function POST(request) {
     return json({ error: plan === 'free' ? 'Ya has usado tu anuncio gratis. Pásate a Pro para seguir.' : 'Has llegado al límite de tu plan este mes.', upgrade: true, plan, usage: u }, 402);
   }
   if (!process.env.ANTHROPIC_API_KEY) return json({ error: 'El servicio de IA no está configurado todavía.' }, 500);
+
+  const comparables = await soldComparables(db, fields);
+  const median = a => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const refInfo = refs.length ? { n: refs.length, mediana: Math.round(median(refs)), min: Math.min(...refs), max: Math.max(...refs) } : null;
+  const datosPrecio = [
+    comparables ? `Ventas reales registradas por usuarios de Kickly de artículos parecidos (${comparables.query}): ${comparables.n} ventas, mediana ${comparables.mediana} €, entre ${comparables.min} € y ${comparables.max} €.` : '',
+    refInfo ? `Precios de artículos iguales que el vendedor ha visto: ${refs.join(' €, ')} € (mediana ${refInfo.mediana} €).` : ''
+  ].filter(Boolean).join('\n');
 
   const estilo = style === 'gancho'
     ? 'Títulos con gancho que inviten a hacer clic, sin mentir ni exagerar, empezando por la marca si la hay.'
@@ -73,7 +83,7 @@ ${reglas}
 
 ${images.length ? `Revisión de fotos (${images.length} fotos, en el orden en que se publicarán): evalúa si venden. Comprueba que la primera muestra el artículo entero y centrado, la luz (natural, sin flash, sin dominante amarilla), el fondo (limpio, sin objetos personales), la nitidez, y si faltan fotos clave para este tipo de artículo (por ejemplo: espalda, etiqueta de marca, etiqueta de talla y composición, defectos de cerca, suela y etiqueta interior en zapatillas, funcionando en electrónica, caja o accesorios). Lee también las etiquetas visibles y apunta marca, talla, color o material que se lean con claridad. Sé concreto y breve.` : 'No hay fotos: en la revisión de fotos indica que faltan y cuáles hacer para este tipo de artículo.'}
 
-Precio con cabeza, en euros enteros: piensa en lo que se paga de verdad en España por artículos parecidos ya vendidos, no en lo que se pide. Ten en cuenta marca, demanda, estado y defectos. Da "objetivo" (lo que el vendedor puede cobrar de forma realista) y "minimo" (lo más bajo que debería aceptar, normalmente un 10-15 % menos). No des precio de publicación: lo calcula la app.
+${datosPrecio ? 'Datos de precio reales (dales más peso que a tu estimación, ajustando por estado y defectos):\n' + datosPrecio + '\n\n' : ''}Precio con cabeza, en euros enteros: piensa en lo que se paga de verdad en España por artículos parecidos ya vendidos, no en lo que se pide. Ten en cuenta marca, demanda, estado y defectos. Da "objetivo" (lo que el vendedor puede cobrar de forma realista) y "minimo" (lo más bajo que debería aceptar, normalmente un 10-15 % menos). No des precio de publicación: lo calcula la app.
 
 Responde solo con JSON válido, sin texto antes ni después:
 {"anuncios":{${platforms.map(p => `"${p}":{"titulo":"","descripcion":""}`).join(',')}},"precio":{"objetivo":0,"minimo":0},"palabras_clave":["5 a 8 palabras"],"consejo":"un consejo breve y concreto para venderlo antes","fotos":{"nota":0,"bien":["lo que está bien, máx. 3"],"mejorar":["problema concreto y cómo arreglarlo, máx. 4"],"faltan":["fotos que faltan, máx. 4"]},"detectado":{"marca":"","talla":"","color":"","material":""}}
@@ -117,7 +127,7 @@ En "fotos.nota" pon un número de 0 a 10. En "detectado" deja vacío lo que no s
       titulo: clean(out?.anuncios?.[p]?.titulo, 120),
       descripcion: cleanText(out?.anuncios?.[p]?.descripcion, 2000)
     }])),
-    precio: { publicar, objetivo, minimo, coste: coste || null },
+    precio: { publicar, objetivo, minimo, coste: coste || null, comparables: comparables ? { n: comparables.n, mediana: comparables.mediana, min: comparables.min, max: comparables.max, query: comparables.query } : null, refs: refInfo },
     palabras_clave: list(out?.palabras_clave, 10, 40),
     consejo: clean(out?.consejo, 400),
     fotos: {
@@ -141,4 +151,30 @@ En "fotos.nota" pon un número de 0 a 10. En "detectado" deja vacío lo que no s
     usage: { ...u, used: u.used + 1, remaining: u.remaining - 1 },
     plan
   });
+}
+
+// Precios de venta reales que los usuarios de Kickly han marcado como "Vendido".
+// Se usan solo de forma agregada (mínimo 3 ventas) y sin datos personales.
+async function soldComparables(db, fields) {
+  const like = v => '%' + String(v).replace(/[%_\\]/g, '') + '%';
+  const word = (fields.prenda.toLowerCase().match(/[a-záéíóúñü]{4,}/) || [])[0];
+  if (!word) return null;
+  const tries = [];
+  if (fields.marca) tries.push([`${fields.marca} · ${word}`, q => q.ilike('item->>marca', like(fields.marca)).ilike('item->>prenda', like(word))]);
+  tries.push([word, q => q.ilike('item->>prenda', like(word))]);
+  for (const [query, f] of tries) {
+    try {
+      const { data, error } = await f(db.from('generations').select('sold_price').eq('sold', true).not('sold_price', 'is', null)
+        .gte('sold_at', new Date(Date.now() - 365 * 86400000).toISOString())).order('sold_at', { ascending: false }).limit(200);
+      if (error) { console.error('comparables', error); return null; }
+      const p = (data || []).map(r => +r.sold_price).filter(n => n > 0).sort((a, b) => a - b);
+      if (p.length >= 3) {
+        // Percentiles para que una venta rara no descuadre el rango
+        const pc = k => { const i = (p.length - 1) * k, lo = Math.floor(i), hi = Math.ceil(i); return p[lo] + (p[hi] - p[lo]) * (i - lo); };
+        const spread = p.length >= 5 ? 0.15 : 0;
+        return { n: p.length, mediana: Math.round(pc(0.5)), min: Math.round(pc(spread)), max: Math.round(pc(1 - spread)), query };
+      }
+    } catch (e) { console.error(e); return null; }
+  }
+  return null;
 }

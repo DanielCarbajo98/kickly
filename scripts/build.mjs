@@ -137,7 +137,7 @@ const FAQ_HOME = [
   ['¿Qué es Kickly?', 'Una herramienta que convierte las fotos de un artículo en un anuncio listo: fotos mejoradas, título, descripción y precio, adaptados a Vinted, Wallapop, Facebook Marketplace, Vestiaire Collective, eBay y Milanuncios.'],
   ['¿Es gratis?', 'Tu primer anuncio es gratis: solo tienes que crear una cuenta. Después puedes pasar al plan Pro o Reseller.'],
   ['¿Kickly publica los anuncios por mí?', 'No. Las plataformas no permiten apps externas que publiquen por ti y pueden bloquear cuentas que las usan. Kickly te deja todo listo para copiar y lo publicas tú en un minuto, sin riesgo.'],
-  ['¿Cómo calcula el precio?', 'Mira lo que se paga por artículos parecidos y su estado, y aplica la regla del 20 %: te dice a cuánto publicar, cuánto esperar cobrar y tu mínimo.'],
+  ['¿Cómo calcula el precio?', 'Combina las ventas reales que los usuarios de Kickly marcan como vendidas, los precios que tú hayas visto en artículos iguales y el estado del tuyo. Luego aplica la regla del 20 %: a cuánto publicar, cuánto esperar cobrar y tu mínimo.'],
   ['¿Puedo cancelar cuando quiera?', 'Sí. Sin permanencia: cancelas desde tu cuenta y mantienes el acceso hasta el final del periodo pagado.'],
   ['¿Puedo subir fotos editadas a Vinted?', 'No. Las normas de Vinted no permiten editar las imágenes: usa tus fotos originales. Las fotos mejoradas de Kickly son para Wallapop, eBay y el resto, siempre mostrando el artículo tal como es.'],
   ['¿Qué pasa con mis fotos?', 'Las mejoras de luz, color y recorte se hacen en tu propio dispositivo. Solo se envían a la IA las imágenes necesarias para redactar el anuncio.']
@@ -625,7 +625,7 @@ const pages = {
   'privacidad.html': simple('/privacidad', 'Privacidad · Kickly', 'Política de privacidad de Kickly.',
     `<h1>Política de privacidad</h1>
 <p style="margin-top:18px"><strong>Responsable</strong>: Daniel Carbajo Fernández · [TU NIF] · [TU EMAIL].</p>
-<h2>Qué datos tratamos</h2><ul><li>Datos de cuenta: email y contraseña cifrada.</li><li>Datos de pago: los gestiona el proveedor de pagos; Kickly no guarda números de tarjeta.</li><li>Contenido que generas: los datos del artículo, los textos generados y las ventas que marques se guardan en tu historial hasta que los quites. Las fotos se envían a la IA para redactar el anuncio, pero no se guardan.</li></ul>
+<h2>Qué datos tratamos</h2><ul><li>Datos de cuenta: email y contraseña cifrada.</li><li>Datos de pago: los gestiona el proveedor de pagos; Kickly no guarda números de tarjeta.</li><li>Contenido que generas: los datos del artículo, los textos generados y las ventas que marques se guardan en tu historial hasta que los quites. Las fotos se envían a la IA para redactar el anuncio, pero no se guardan.</li><li>Precios de venta: cuando marcas un artículo como vendido, su precio puede usarse de forma agregada y anónima (nunca menos de 3 ventas juntas, sin tu nombre ni tu email) para orientar el precio de artículos parecidos de otros usuarios.</li></ul>
 <h2>Para qué</h2><p>Prestar el servicio, gestionar tu suscripción y enviarte avisos de tu cuenta.</p>
 <h2>Fotos</h2><p>Las mejoras de luz, color y recorte se hacen en tu dispositivo. Solo se envían a nuestro proveedor de IA las imágenes necesarias para redactar el anuncio.</p>
 <h2>Proveedores</h2><ul><li>Vercel: alojamiento de la web.</li><li>Supabase: cuentas de usuario y base de datos.</li><li>Stripe: cobro de las suscripciones.</li><li>Anthropic: inteligencia artificial que redacta los anuncios.</li></ul>

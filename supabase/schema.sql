@@ -31,6 +31,7 @@ alter table public.generations add column if not exists sold boolean not null de
 alter table public.generations add column if not exists sold_price numeric(10,2);
 alter table public.generations add column if not exists sold_at timestamptz;
 alter table public.generations add column if not exists hidden boolean not null default false;
+create index if not exists generations_sold on public.generations (sold_at desc) where sold;
 
 -- Códigos de Zero Club: cada código da Pro de por vida a una sola cuenta
 create table if not exists public.club_codes (
