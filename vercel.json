@@ -1,0 +1,19 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/evento", "destination": "/", "permanent": true },
+    { "source": "/deportes/:path*", "destination": "/", "permanent": true },
+    { "source": "/pais/:path*", "destination": "/", "permanent": true },
+    { "source": "/ver/:path*", "destination": "/", "permanent": true },
+    { "source": "/en", "destination": "/", "permanent": true },
+    { "source": "/en/:path*", "destination": "/", "permanent": true },
+    { "source": "/pt", "destination": "/", "permanent": true },
+    { "source": "/pt/:path*", "destination": "/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }] },
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}

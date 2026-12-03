@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /empezar
 
 Sitemap: https://kickly.app/sitemap.xml
